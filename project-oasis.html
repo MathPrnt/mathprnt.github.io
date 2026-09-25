@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stratégie UX — Mathieu Parent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <nav class="navigation navigation--projects" id="navigation">
+      <div class="navigation__top">
+        <a href="index.html" class="navigation__brand" aria-label="Mathieu Parent">
+          <img class="logo logo--desktop" src="assets/logo.svg" alt="" />
+          <img class="logo logo--mobile" src="assets/logo-mobile.svg" alt="" />
+          <p class="navigation__tagline">design d'expériences numériques</p>
+        </a>
+
+        <button
+          class="navigation__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navigation-menu"
+          aria-label="Ouvrir le menu"
+        >
+          <img class="navigation__icon navigation__icon--menu" src="assets/menu.svg" alt="" width="32" height="32" />
+          <img class="navigation__icon navigation__icon--close" src="assets/close.svg" alt="" width="32" height="32" />
+        </button>
+      </div>
+
+      <div class="navigation__body" id="navigation-menu">
+        <ul class="navigation__links">
+          <li>
+            <a href="index.html" class="navigation__link navigation__link--back">
+              <img class="navigation__link-icon" src="assets/arrow-left.svg" alt="" width="24" height="24" />
+              Retour à l'accueil
+            </a>
+          </li>
+          <li><a href="project-CB.html" class="navigation__link">Gouvernance de design</a></li>
+          <li><a href="project-oasis.html" class="navigation__link" aria-current="page">Stratégie UX</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="body body--article">
+
+      <header class="article-header">
+        <div class="article-header__intro">
+          <h1 class="article-header__title">Stratégie UX</h1>
+          <div class="article-header__meta">
+            <ul class="article-header__tags">
+              <li>Stratégie UX</li>
+              <li>Recherche utilisateur</li>
+              <li>Design de produit</li>
+            </ul>
+            <ul class="article-header__details">
+              <li>Client: non divulgué, industrie du jeu vidéo</li>
+              <li>Rôle: Product Designer, environ 10 mois</li>
+            </ul>
+          </div>
+        </div>
+        <div class="article-header__hero" aria-hidden="true"></div>
+      </header>
+
+      <div class="article-body">
+
+        <p class="content-lead">J'ai mené une mission de stratégie UX pour un éditeur interne de gestion d'assets de dialogue, chez une compagnie de jeux vidéo. J'ai occupé le rôle de Product Designer pendant environ 10 mois, en développement continu, au sein d'une équipe multidisciplinaire réunissant product owner, tool specialist, team lead et tech lead, développeurs, power users et voice designers, ainsi que l'équipe UX. Je me suis appuyé sur Miro, Confluence et Jira pour le feedback des utilisateurs, Figma et MS Teams pour cadrer le défi, aligner les parties prenantes et faire avancer la refonte.</p>
+
+        <h2 class="content-heading">Contexte</h2>
+        <div class="content-container">
+          <div class="content-text">
+            <p>Je devais adresser un défi structurel : un cycle de vie long et complexe pour créer, gérer et faire évoluer des assets de dialogue, avec plusieurs types d'assets et de propriétés, et une diversité d'utilisateurs aux besoins très différents — scénaristes, game designers, voice designers, acteurs, techniciens audio, traducteurs et superviseurs.</p>
+            <p>Cette complexité entraînait plusieurs points d'accès selon le profil et l'étape de création, le tout dans le contexte d'une refonte d'un logiciel legacy avec une dette existante et plusieurs jeux déjà dépendants de l'outil. Ces contraintes limitaient fortement les approches « big bang » et m'ont poussé vers une stratégie pragmatique et progressive.</p>
+          </div>
+        </div>
+
+        <h2 class="content-heading">Processus</h2>
+        <div class="content-container">
+          <div class="content-text">
+            <p>J'ai choisi de remettre en question le brief initial plutôt que de l'exécuter tel quel. Les recommandations existantes partaient du principe qu'il fallait un outil séparé pour chaque type d'utilisateur, mais j'ai pris du recul pour réévaluer la situation. En effectuant des entrevues avec les différents types d'utilisateurs, j'ai constaté que ces recommandations reposaient sur un sous-groupe non représentatif et ne prenaient pas en compte l'utilisateur principal : le voice designer.</p>
+            <p>J'ai ensuite cartographié le cycle de vie complet d'un asset audio dans le logiciel afin d'identifier tous les points de contact, puis j'ai produit des wireframes rapides pour tester plusieurs pistes et itérer vite avec les utilisateurs, tout en respectant les contraintes d'un design system déjà en place.</p>
+          </div>
+        </div>
+
+        <h2 class="content-heading">Décisions clés</h2>
+        <div class="content-container">
+          <div class="content-text">
+            <p>J'ai proposé une roadmap en phases plutôt que de viser d'emblée une suite d'outils séparés. Mais surtout, j'ai pris la responsabilité de challenger le scope initial au lieu de l'exécuter tel quel.</p>
+            <p>À partir des entrevues et de la cartographie du cycle de vie, qui montraient que le brief reposait sur un sous-groupe non représentatif, j'ai re-cadré le problème et aligné l'équipe sur une option plus viable : une Phase 1 (MVP) avec un seul outil accessible à tous, structuré par vues et espaces selon les profils, en remettant l'utilisateur principal — le voice designer — au centre.</p>
+            <p>Ce choix reflétait une posture de partenaire produit : réduire le risque de coût, de maintenabilité et de délais, puis maximiser l'adoption avant d'investir dans des outils dédiés en phases ultérieures, uniquement si le besoin se confirmait.</p>
+          </div>
+        </div>
+
+        <h2 class="content-heading">Résultat</h2>
+        <div class="content-container">
+          <div class="content-text">
+            <p>Même sans métriques chiffrées à ce stade, l'approche en phases a eu un impact concret sur l'équipe et la dynamique du projet :</p>
+            <ul>
+              <li>Meilleure reconnaissance des besoins des <em>voice designers</em>, avec une perception plus positive et le sentiment d'être mieux pris en compte</li>
+              <li>Implication accrue des développeurs, grâce à un plan plus clair, réaliste et séquencé</li>
+              <li>Mise en place d'une dynamique de collaboration saine et efficace entre utilisateurs, tool specialist, product owners, design et développement</li>
+              <li>Alignement des parties prenantes autour d'une direction ancrée dans la réalité terrain, plutôt qu'une exécution littérale de recommandations externes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- À ajouter par la suite : citation (blockquote.content-quote) et médias (div.media) -->
+
+      </div>
+
+      <footer class="footer">
+        <p class="footer__copyright">© <span data-year></span> Mathieu Parent Design</p>
+        <div class="footer__socials">
+          <a class="footer__social" href="#" aria-label="Instagram">
+            <img src="assets/instagram.svg" alt="" width="32" height="32" />
+          </a>
+          <a class="footer__social" href="#" aria-label="LinkedIn">
+            <img src="assets/linkedin.svg" alt="" width="32" height="32" />
+          </a>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+  <script src="nav.js"></script>
+  <script src="slider.js"></script>
+  <script src="lightbox.js"></script>
+  <script>
+    document.querySelectorAll('[data-year]').forEach((el) => {
+      el.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
