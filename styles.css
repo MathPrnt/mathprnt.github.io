@@ -558,8 +558,8 @@ body.lightbox-open {
   width: 100%;
   font-family: 'Fraunces', sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 20px;
+  font-size: 18px;
+  line-height: 1.25;
   color: var(--light);
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
   overflow-wrap: break-word;
@@ -570,18 +570,53 @@ body.lightbox-open {
    2 cols ≥ 2×480 + 1×48 = 1008px
    Max 2 colonnes pour largeur cohérente sur dernière rangée incomplete. */
 
+/* row-gap à 0 : chaque carte chevauche 2 rangées, un écart de rangée serait
+   donc compté plusieurs fois. L'air entre les cartes vient de leur
+   padding-bottom. */
 .services-listing {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 48px;
+  column-gap: 48px;
+  row-gap: 0;
   width: 100%;
   list-style: none;
 }
 
+/* Deux colonnes imbriquées : chaque carte occupe 2 rangées et démarre à la
+   rangée de son propre rang, ce qui décale la colonne de droite d'une
+   demi-carte. Les rangs sont explicites : ajouter un service au-delà du
+   dixième demande d'étendre la liste des nth-child ci-dessous. */
 @container section-content (min-width: 1008px) {
   .services-listing {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-card {
+    grid-column: 2;
+  }
+
+  .service-card:nth-child(odd) {
+    grid-column: 1;
+  }
+
+  /* Début et étendue déclarés ensemble : un grid-row-start seul remettrait
+     grid-row-end à auto, donc une hauteur d'une seule rangée. */
+  .service-card:nth-child(1)  { grid-row: 1 / span 2; }
+  .service-card:nth-child(2)  { grid-row: 2 / span 2; }
+  .service-card:nth-child(3)  { grid-row: 3 / span 2; }
+  .service-card:nth-child(4)  { grid-row: 4 / span 2; }
+  .service-card:nth-child(5)  { grid-row: 5 / span 2; }
+  .service-card:nth-child(6)  { grid-row: 6 / span 2; }
+  .service-card:nth-child(7)  { grid-row: 7 / span 2; }
+  .service-card:nth-child(8)  { grid-row: 8 / span 2; }
+  .service-card:nth-child(9)  { grid-row: 9 / span 2; }
+  .service-card:nth-child(10) { grid-row: 10 / span 2; }
+
+  /* Sur deux colonnes, chaque colonne a sa propre dernière carte :
+     les deux derniers éléments ferment la grille. */
+  .service-card:nth-last-child(-n + 2) {
+    padding-bottom: 0;
   }
 }
 
@@ -593,14 +628,28 @@ body.lightbox-open {
   align-items: flex-start;
   gap: 8px;
   min-width: 0;
+  padding-bottom: 104px;
+}
+
+/* Le padding sert d'écart entre les cartes : inutile sous la dernière,
+   il ne ferait que creuser le bas de la section. */
+.service-card:last-child {
+  padding-bottom: 0;
 }
 
 .service-card__media {
   width: 56px;
   height: 56px;
-  background: var(--mid);
   border-radius: var(--media-radius);
   flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.service-card__icon {
+  display: block;
+  width: auto;
+  height: auto;
 }
 
 .service-card__text {
@@ -627,7 +676,7 @@ body.lightbox-open {
   max-width: 600px;
   font-family: 'Fraunces', sans-serif;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
   color: var(--light);
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
@@ -709,7 +758,7 @@ body.lightbox-open {
   max-width: 720px;
   font-family: 'Fraunces', sans-serif;
   font-weight: 400;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.6;
   color: var(--light);
   opacity: 0.9;
@@ -941,6 +990,8 @@ body.lightbox-open {
 
 .navigation--projects .navigation__link--back {
   white-space: nowrap;
+  margin-bottom: 24px;
+  text-transform: uppercase;
 }
 
 .navigation__link-icon {
@@ -1128,7 +1179,7 @@ body.lightbox-open {
   max-width: 600px;
   font-family: 'Fraunces', sans-serif;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
   color: var(--light);
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
