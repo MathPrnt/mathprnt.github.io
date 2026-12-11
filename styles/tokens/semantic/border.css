@@ -1,0 +1,10 @@
+/*
+  Sémantique · épaisseurs de trait
+  Identiques dans les trois modes.
+*/
+
+:root {
+  --border-width-none: var(--dimension-0);
+  --border-width-thin: var(--dimension-0-25);
+  --border-width-thick: var(--dimension-0-5);
+}

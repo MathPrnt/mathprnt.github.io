@@ -1,0 +1,145 @@
+/*
+  Sémantique · typographie
+  Collection « Semantic · Responsive ».
+  Chaque rôle expose taille, interligne et interlettrage.
+  La graisse et la casse ne sont pas des variables Figma :
+  elles restent dans styles/type.css.
+*/
+
+:root {
+  --typography-font-family-display: var(--font-family-outfit);
+  --typography-font-family-body: var(--font-family-fraunces);
+
+  --typography-display-font-size: var(--dimension-20);
+  --typography-display-line-height: var(--dimension-24);
+  --typography-display-letter-spacing: var(--letter-spacing-3-2);
+
+  --typography-heading-1-font-size: var(--dimension-16);
+  --typography-heading-1-line-height: var(--dimension-20);
+  --typography-heading-1-letter-spacing: var(--letter-spacing-3-2);
+
+  --typography-heading-2-font-size: var(--dimension-14);
+  --typography-heading-2-line-height: var(--dimension-18);
+  --typography-heading-2-letter-spacing: var(--letter-spacing-1-6);
+
+  --typography-heading-3-font-size: var(--dimension-12);
+  --typography-heading-3-line-height: var(--dimension-14);
+  --typography-heading-3-letter-spacing: var(--letter-spacing-1);
+
+  --typography-heading-4-font-size: var(--dimension-8);
+  --typography-heading-4-line-height: var(--dimension-10);
+  --typography-heading-4-letter-spacing: var(--letter-spacing-1-6);
+
+  --typography-heading-5-font-size: var(--dimension-6);
+  --typography-heading-5-line-height: var(--dimension-8);
+  --typography-heading-5-letter-spacing: var(--letter-spacing-0-5);
+
+  --typography-body-lead-font-size: var(--dimension-5);
+  --typography-body-lead-line-height: var(--dimension-8);
+  --typography-body-lead-letter-spacing: var(--letter-spacing-0);
+
+  --typography-body-quote-font-size: var(--dimension-6);
+  --typography-body-quote-line-height: var(--dimension-8);
+  --typography-body-quote-letter-spacing: var(--letter-spacing-0-5);
+
+  --typography-body-default-font-size: var(--dimension-4-5);
+  --typography-body-default-line-height: var(--dimension-7);
+  --typography-body-default-letter-spacing: var(--letter-spacing-0);
+
+  --typography-body-small-font-size: var(--dimension-4);
+  --typography-body-small-line-height: var(--dimension-6);
+  --typography-body-small-letter-spacing: var(--letter-spacing-0);
+
+  --typography-label-brand-font-size: var(--dimension-3-5);
+  --typography-label-brand-line-height: var(--dimension-4);
+  --typography-label-brand-letter-spacing: var(--letter-spacing-0-8);
+
+  --typography-label-nav-font-size: var(--dimension-4);
+  --typography-label-nav-line-height: var(--dimension-6);
+  --typography-label-nav-letter-spacing: var(--letter-spacing-1-6);
+
+  --typography-label-button-font-size: var(--dimension-3-5);
+  --typography-label-button-line-height: var(--dimension-4);
+  --typography-label-button-letter-spacing: var(--letter-spacing-0-4);
+
+  --typography-label-meta-font-size: var(--dimension-3);
+  --typography-label-meta-line-height: var(--dimension-4);
+  --typography-label-meta-letter-spacing: var(--letter-spacing-0-6);
+
+  --typography-label-footer-font-size: var(--dimension-4);
+  --typography-label-footer-line-height: var(--dimension-5);
+  --typography-label-footer-letter-spacing: var(--letter-spacing-0-8);
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --typography-display-font-size: var(--dimension-14);
+    --typography-display-line-height: var(--dimension-18);
+    --typography-display-letter-spacing: var(--letter-spacing-1-6);
+
+    --typography-heading-1-font-size: var(--dimension-12);
+    --typography-heading-1-line-height: var(--dimension-14);
+    --typography-heading-1-letter-spacing: var(--letter-spacing-1-6);
+
+    --typography-heading-2-font-size: var(--dimension-12);
+    --typography-heading-2-line-height: var(--dimension-14);
+    --typography-heading-2-letter-spacing: var(--letter-spacing-1-6);
+
+    --typography-heading-3-font-size: var(--dimension-10);
+    --typography-heading-3-line-height: var(--dimension-12);
+    --typography-heading-3-letter-spacing: var(--letter-spacing-0-8);
+
+    --typography-heading-4-font-size: var(--dimension-7);
+    --typography-heading-4-line-height: var(--dimension-8);
+    --typography-heading-4-letter-spacing: var(--letter-spacing-1);
+
+    --typography-heading-5-font-size: var(--dimension-5);
+    --typography-heading-5-line-height: var(--dimension-6);
+    --typography-heading-5-letter-spacing: var(--letter-spacing-0-4);
+
+    --typography-body-quote-font-size: var(--dimension-5);
+    --typography-body-quote-line-height: var(--dimension-7);
+    --typography-body-quote-letter-spacing: var(--letter-spacing-0-4);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --typography-display-font-size: var(--dimension-10);
+    --typography-display-line-height: var(--dimension-12);
+    --typography-display-letter-spacing: var(--letter-spacing-1-6);
+
+    --typography-heading-1-font-size: var(--dimension-10);
+    --typography-heading-1-line-height: var(--dimension-12);
+    --typography-heading-1-letter-spacing: var(--letter-spacing-1-6);
+
+    --typography-heading-2-font-size: var(--dimension-10);
+    --typography-heading-2-line-height: var(--dimension-12);
+    --typography-heading-2-letter-spacing: var(--letter-spacing-1);
+
+    --typography-heading-3-font-size: var(--dimension-8);
+    --typography-heading-3-line-height: var(--dimension-10);
+    --typography-heading-3-letter-spacing: var(--letter-spacing-0-6);
+
+    --typography-heading-4-font-size: var(--dimension-6);
+    --typography-heading-4-line-height: var(--dimension-8);
+    --typography-heading-4-letter-spacing: var(--letter-spacing-1);
+
+    --typography-heading-5-font-size: var(--dimension-5);
+    --typography-heading-5-line-height: var(--dimension-6);
+    --typography-heading-5-letter-spacing: var(--letter-spacing-0-4);
+
+    --typography-body-lead-font-size: var(--dimension-4-5);
+    --typography-body-lead-line-height: var(--dimension-7);
+
+    --typography-body-quote-font-size: var(--dimension-5);
+    --typography-body-quote-line-height: var(--dimension-7);
+    --typography-body-quote-letter-spacing: var(--letter-spacing-0-4);
+
+    --typography-body-default-font-size: var(--dimension-4);
+    --typography-body-default-line-height: var(--dimension-6);
+
+    --typography-body-small-font-size: var(--dimension-3-5);
+    --typography-body-small-line-height: var(--dimension-5);
+  }
+}

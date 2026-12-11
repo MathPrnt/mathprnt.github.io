@@ -1,0 +1,27 @@
+/*
+  Sémantique · tailles fixes
+  sizing/* de « Semantic · Responsive ».
+*/
+
+:root {
+  --sizing-icon-sm: var(--dimension-4);
+  --sizing-icon-md: var(--dimension-6);
+  --sizing-icon-lg: var(--dimension-8);
+  --sizing-icon-service: var(--dimension-10);
+  --sizing-icon-xl: var(--dimension-16);
+  --sizing-button-height: var(--dimension-10);
+  --sizing-touch-target: var(--dimension-10);
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --sizing-touch-target: var(--dimension-12);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --sizing-icon-service: var(--dimension-8);
+    --sizing-touch-target: var(--dimension-12);
+  }
+}

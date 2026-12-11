@@ -1,0 +1,10 @@
+/*
+  Primitives · familles
+  Figma ne stocke que le nom (« Outfit », « Fraunces »).
+  La famille générique de repli est un ajout CSS, pas une valeur du fichier.
+*/
+
+:root {
+  --font-family-outfit: "Outfit", sans-serif;
+  --font-family-fraunces: "Fraunces", serif;
+}

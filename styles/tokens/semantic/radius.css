@@ -1,0 +1,13 @@
+/*
+  Sémantique · rayons
+  Identiques dans les trois modes. Un seul bloc suffit.
+*/
+
+:root {
+  --radius-none: var(--dimension-0);
+  --radius-xs: var(--dimension-0-5);
+  --radius-sm: var(--dimension-1);
+  --radius-md: var(--dimension-2);
+  --radius-lg: var(--dimension-4);
+  --radius-full: var(--dimension-50);
+}

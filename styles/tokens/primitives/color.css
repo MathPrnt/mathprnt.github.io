@@ -1,0 +1,12 @@
+/*
+  Primitives · couleur
+  Collection Figma « Primitives », mode Value.
+  Valeurs brutes. Aucun composant ne doit les utiliser directement.
+*/
+
+:root {
+  --color-dark: #211e20;
+  --color-light: #e9efec;
+  --color-mid: #555568;
+  --color-light-a16: #e9efec29;
+}

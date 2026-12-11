@@ -1,0 +1,27 @@
+/*
+  Point d'entrée des tokens.
+
+  Ordre obligatoire : les primitives d'abord, les sémantiques ensuite.
+  Une sémantique ne fait que pointer vers une primitive (var(--…)).
+  Les composants ne lisent que les sémantiques.
+
+  Modes Figma, en desktop-first, comme le reste du site :
+    Desktop  valeur par défaut
+    Tablet   max-width: 1279px
+    Mobile   max-width: 767px
+  Ces largeurs ne sont pas des variables Figma. 1280 et 768 sont les
+  seuils habituels entre les trois modes. Le menu latéral, lui, se replie
+  encore à 1079px : c'est une décision de mise en page, pas un token.
+*/
+
+@import url("primitives/color.css");
+@import url("primitives/dimension.css");
+@import url("primitives/font.css");
+@import url("primitives/letter-spacing.css");
+
+@import url("semantic/color.css");
+@import url("semantic/typography.css");
+@import url("semantic/space.css");
+@import url("semantic/sizing.css");
+@import url("semantic/radius.css");
+@import url("semantic/border.css");

@@ -1,0 +1,64 @@
+/*
+  Rôles typographiques prêts à l'emploi.
+
+  Ils assemblent les tokens sémantiques avec la graisse et la casse.
+  Ces deux propriétés existent dans les styles de texte Figma,
+  mais elles ne sont pas encore des variables : on ne les invente pas
+  dans la couche primitive.
+
+  Le raccourci font: réévalue les variables qu'il contient,
+  donc les modes tablet et mobile s'appliquent tout seuls.
+*/
+
+:root {
+  --text-heading-display: 400 var(--typography-display-font-size) / var(--typography-display-line-height) var(--typography-font-family-display);
+  --text-heading-display-tracking: var(--typography-display-letter-spacing);
+
+  --text-heading-1: 400 var(--typography-heading-1-font-size) / var(--typography-heading-1-line-height) var(--typography-font-family-display);
+  --text-heading-1-tracking: var(--typography-heading-1-letter-spacing);
+
+  --text-heading-2: 500 var(--typography-heading-2-font-size) / var(--typography-heading-2-line-height) var(--typography-font-family-display);
+  --text-heading-2-tracking: var(--typography-heading-2-letter-spacing);
+
+  --text-heading-3: 500 var(--typography-heading-3-font-size) / var(--typography-heading-3-line-height) var(--typography-font-family-display);
+  --text-heading-3-tracking: var(--typography-heading-3-letter-spacing);
+
+  --text-heading-4: 500 var(--typography-heading-4-font-size) / var(--typography-heading-4-line-height) var(--typography-font-family-display);
+  --text-heading-4-tracking: var(--typography-heading-4-letter-spacing);
+
+  --text-heading-5: 500 var(--typography-heading-5-font-size) / var(--typography-heading-5-line-height) var(--typography-font-family-display);
+  --text-heading-5-tracking: var(--typography-heading-5-letter-spacing);
+  --text-heading-5-transform: uppercase;
+
+  --text-body-lead: 600 var(--typography-body-lead-font-size) / var(--typography-body-lead-line-height) var(--typography-font-family-body);
+  --text-body-lead-tracking: var(--typography-body-lead-letter-spacing);
+
+  --text-body-quote: 700 var(--typography-body-quote-font-size) / var(--typography-body-quote-line-height) var(--typography-font-family-body);
+  --text-body-quote-tracking: var(--typography-body-quote-letter-spacing);
+
+  --text-body-default: 400 var(--typography-body-default-font-size) / var(--typography-body-default-line-height) var(--typography-font-family-body);
+  --text-body-default-tracking: var(--typography-body-default-letter-spacing);
+
+  --text-body-small: 400 var(--typography-body-small-font-size) / var(--typography-body-small-line-height) var(--typography-font-family-body);
+  --text-body-small-tracking: var(--typography-body-small-letter-spacing);
+
+  --text-label-brand: 200 var(--typography-label-brand-font-size) / var(--typography-label-brand-line-height) var(--typography-font-family-display);
+  --text-label-brand-tracking: var(--typography-label-brand-letter-spacing);
+  --text-label-brand-transform: uppercase;
+
+  --text-label-nav: 500 var(--typography-label-nav-font-size) / var(--typography-label-nav-line-height) var(--typography-font-family-display);
+  --text-label-nav-tracking: var(--typography-label-nav-letter-spacing);
+  --text-label-nav-transform: uppercase;
+  --text-label-nav-mobile: 400 var(--typography-label-nav-font-size) / var(--typography-label-nav-line-height) var(--typography-font-family-display);
+
+  --text-label-button: 600 var(--typography-label-button-font-size) / var(--typography-label-button-line-height) var(--typography-font-family-display);
+  --text-label-button-tracking: var(--typography-label-button-letter-spacing);
+  --text-label-button-transform: uppercase;
+
+  --text-label-meta: 600 var(--typography-label-meta-font-size) / var(--typography-label-meta-line-height) var(--typography-font-family-display);
+  --text-label-meta-tracking: var(--typography-label-meta-letter-spacing);
+  --text-label-meta-transform: uppercase;
+
+  --text-label-footer: 400 var(--typography-label-footer-font-size) / var(--typography-label-footer-line-height) var(--typography-font-family-display);
+  --text-label-footer-tracking: var(--typography-label-footer-letter-spacing);
+}

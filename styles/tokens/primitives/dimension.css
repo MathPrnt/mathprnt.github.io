@@ -1,0 +1,44 @@
+/*
+  Primitives · dimension
+  Collection Figma « Primitives ». Nombres en pixels.
+  L'échelle est une base de 4px : dimension/1 = 4, dimension/2 = 8.
+  Les demis-pas (0-25, 0-5, 1-5…) gardent le nom Figma.
+*/
+
+:root {
+  --dimension-0: 0px;
+  --dimension-0-25: 1px;
+  --dimension-0-5: 2px;
+  --dimension-1: 4px;
+  --dimension-1-5: 6px;
+  --dimension-2: 8px;
+  --dimension-3: 12px;
+  --dimension-3-5: 14px;
+  --dimension-4: 16px;
+  --dimension-4-5: 18px;
+  --dimension-5: 20px;
+  --dimension-6: 24px;
+  --dimension-7: 28px;
+  --dimension-8: 32px;
+  --dimension-10: 40px;
+  --dimension-12: 48px;
+  --dimension-14: 56px;
+  --dimension-16: 64px;
+  --dimension-18: 72px;
+  --dimension-20: 80px;
+  --dimension-22: 88px;
+  --dimension-24: 96px;
+  --dimension-26: 104px;
+  --dimension-28: 112px;
+  --dimension-30: 120px;
+  --dimension-32: 128px;
+  --dimension-34: 136px;
+  --dimension-36: 144px;
+  --dimension-38: 152px;
+  --dimension-40: 160px;
+  --dimension-42: 168px;
+  --dimension-44: 176px;
+  --dimension-46: 184px;
+  --dimension-48: 192px;
+  --dimension-50: 200px;
+}

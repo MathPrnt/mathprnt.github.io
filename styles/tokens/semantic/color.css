@@ -1,0 +1,30 @@
+/*
+  Sémantique · couleur
+  Collection Figma « Semantic · Color », mode Dark.
+  Un seul mode pour l'instant : pas de média query ici.
+*/
+
+:root {
+  --color-bg-default: var(--color-dark);
+  --color-bg-inverse: var(--color-light);
+
+  --color-surface-default: var(--color-dark);
+  --color-surface-raised: var(--color-mid);
+  --color-surface-inverse: var(--color-light);
+
+  --color-fg-default: var(--color-light);
+  --color-fg-subtle: var(--color-mid);
+  --color-fg-inverse: var(--color-dark);
+
+  --color-icon-default: var(--color-light);
+  --color-icon-inverse: var(--color-dark);
+
+  --color-border-subtle: var(--color-light-a16);
+  --color-border-default: var(--color-mid);
+  --color-border-strong: var(--color-light);
+
+  --color-action-primary-bg: var(--color-light);
+  --color-action-primary-fg: var(--color-dark);
+  --color-action-secondary-fg: var(--color-light);
+  --color-action-secondary-border: var(--color-light);
+}

@@ -1,0 +1,73 @@
+/*
+  Sémantique · espacement
+  padding/* et spacing/* de « Semantic · Responsive ».
+  La plupart des pas sont stables. Seuls les tokens listés
+  dans les média queries changent de mode.
+*/
+
+:root {
+  --padding-none: var(--dimension-0);
+  --padding-xs: var(--dimension-1);
+  --padding-sm: var(--dimension-2);
+  --padding-sm-plus: var(--dimension-3);
+  --padding-md: var(--dimension-4);
+  --padding-md-plus: var(--dimension-5);
+  --padding-lg: var(--dimension-6);
+  --padding-xl: var(--dimension-8);
+  --padding-2xl: var(--dimension-12);
+  --padding-3xl: var(--dimension-16);
+
+  --padding-section-x: var(--dimension-12);
+  --padding-button-x: var(--dimension-6);
+  --padding-button-y: var(--dimension-3);
+  --padding-accordion-item-y: var(--dimension-6);
+  --padding-accordion-indent: var(--dimension-34);
+  --padding-nav-x: var(--dimension-6);
+
+  --spacing-none: var(--dimension-0);
+  --spacing-stack-xs: var(--dimension-1);
+  --spacing-stack-sm: var(--dimension-2);
+  --spacing-stack-sm-plus: var(--dimension-3);
+  --spacing-stack-md: var(--dimension-4);
+  --spacing-stack-lg: var(--dimension-6);
+  --spacing-stack-xl: var(--dimension-8);
+  --spacing-stack-2xl: var(--dimension-12);
+  --spacing-stack-3xl: var(--dimension-16);
+
+  --spacing-inline-xs: var(--dimension-1);
+  --spacing-inline-sm: var(--dimension-2);
+  --spacing-inline-md: var(--dimension-4);
+  --spacing-inline-lg: var(--dimension-8);
+
+  --spacing-section: var(--dimension-36);
+  --spacing-section-title: var(--dimension-16);
+  --spacing-content: var(--dimension-20);
+  --spacing-grid-gutter: var(--dimension-12);
+  --spacing-split: var(--dimension-24);
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --padding-section-x: var(--dimension-8);
+
+    --spacing-section: var(--dimension-32);
+    --spacing-section-title: var(--dimension-12);
+    --spacing-content: var(--dimension-16);
+    --spacing-grid-gutter: var(--dimension-8);
+    --spacing-split: var(--dimension-16);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --padding-section-x: var(--dimension-6);
+    --padding-accordion-item-y: var(--dimension-5);
+    --padding-accordion-indent: var(--dimension-0);
+
+    --spacing-section: var(--dimension-28);
+    --spacing-section-title: var(--dimension-10);
+    --spacing-content: var(--dimension-12);
+    --spacing-grid-gutter: var(--dimension-6);
+    --spacing-split: var(--dimension-12);
+  }
+}
