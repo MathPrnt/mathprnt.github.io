@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=header-viewport" />
+  <link rel="stylesheet" href="styles.css?v=certifications-carousel" />
 </head>
 <body>
   <div class="layout">
@@ -15,9 +15,8 @@
     <nav class="navigation" id="navigation">
       <div class="navigation__top">
         <a href="#header" class="navigation__brand" aria-label="Mathieu Parent">
-          <img class="logo logo--desktop" src="assets/logo.svg" alt="" />
-          <img class="logo logo--mobile" src="assets/logo-mobile.svg" alt="" />
-          <p class="navigation__tagline">design d'expériences numériques</p>
+          <img class="logo logo--desktop" src="assets/logo.svg?v=figma" alt="" width="223" height="138" />
+          <img class="logo logo--mobile" src="assets/logo-mobile.svg?v=figma" alt="" width="40" height="40" />
         </a>
 
         <button
@@ -284,73 +283,86 @@
             </div>
 
             <div class="about__block">
-              <h3 class="about__label reveal">Formations &amp; certifications</h3>
-              <ul class="certifications">
-                <li class="certification reveal">
-                  <img class="certification__thumb" src="assets/certifications/Universite%20Laval%20-%20Maitrise%20en%20design%20d'interaction.png" alt="Diplôme de maîtrise en design multimédia, Université Laval, 2014" width="200" height="112" loading="lazy" />
-                  <div class="certification__body">
-                    <p class="certification__issuer">Université Laval · 2014</p>
-                    <p class="certification__title">Maîtrise en design d'interaction</p>
-                    <p class="certification__description">Formation de 2e cycle centrée sur la conception d'interactions, le design thinking, la théorie derrière l’IHM, la psychologie associée au design, la recherche utilisateur et le prototypage.</p>
+              <h3 class="about__label reveal" id="certifications-heading">Formations &amp; certifications</h3>
+              <div class="media media--overflow" role="group" aria-roledescription="carrousel" aria-labelledby="certifications-heading">
+                <ul class="certifications media__track" id="certifications-track" role="list" aria-labelledby="certifications-heading" tabindex="0">
+                  <li class="certification media__item">
+                    <img class="certification__thumb" src="assets/certifications/Universite%20Laval%20-%20Maitrise%20en%20design%20d'interaction.png" alt="Diplôme de maîtrise en design multimédia, Université Laval, 2014" width="128" height="72" loading="lazy" />
+                    <div class="certification__body">
+                      <p class="certification__issuer">Université Laval · 2014</p>
+                      <p class="certification__title">Maîtrise en design d'interaction</p>
+                      <p class="certification__description">Formation de 2e cycle centrée sur la conception d'interactions, la recherche utilisateur et le prototypage.</p>
+                    </div>
+                  </li>
+                  <li class="certification media__item">
+                    <img class="certification__thumb" src="assets/certifications/Universite%20Laval%20-%20Baccalaureat%20en%20design%20graphique.png" alt="Diplôme de baccalauréat en design graphique, Université Laval, 2013" width="128" height="72" loading="lazy" />
+                    <div class="certification__body">
+                      <p class="certification__issuer">Université Laval · 2013</p>
+                      <p class="certification__title">Baccalauréat en design graphique</p>
+                      <p class="certification__description">Formation de 1er cycle en communication visuelle : typographie, identité, mise en page et image.</p>
+                    </div>
+                  </li>
+                  <li class="certification media__item">
+                    <img class="certification__thumb" src="assets/certifications/Maven%20-%20Become%20an%20AI%20product%20designer.png" alt="" width="128" height="72" loading="lazy" />
+                    <div class="certification__body">
+                      <p class="certification__issuer">Maven · Cours</p>
+                      <p class="certification__title">Become an AI Product Designer</p>
+                      <p class="certification__description">Concevoir des produits qui intègrent l'IA, de l'idée au prototype. Cours donné par Maheen Sohail.</p>
+                    </div>
+                  </li>
+                  <li class="certification media__item">
+                    <img class="certification__thumb" src="assets/certifications/Memorisely%20-%20AI%20design%20system.png" alt="" width="128" height="72" loading="lazy" />
+                    <div class="certification__body">
+                      <p class="certification__issuer">Memorisely · Bootcamp</p>
+                      <p class="certification__title">AI Design System</p>
+                      <p class="certification__description">Bootcamp de 4 semaines sur les design systems à l'ère de l'IA.</p>
+                    </div>
+                  </li>
+                  <li class="certification media__item">
+                    <img class="certification__thumb" src="assets/certifications/Memorisely%20-%20AI%20coding.png" alt="" width="128" height="72" loading="lazy" />
+                    <div class="certification__body">
+                      <p class="certification__issuer">Memorisely · Bootcamp</p>
+                      <p class="certification__title">AI Coding</p>
+                      <p class="certification__description">Bootcamp de 4 semaines pour prototyper et coder avec l'IA.</p>
+                    </div>
+                  </li>
+                  <li class="certification media__item">
+                    <img class="certification__thumb" src="assets/certifications/IxDF%20-%20Get%20your%20product%20used_adoption%20and%20appropriation.png" alt="" width="128" height="72" loading="lazy" />
+                    <div class="certification__body">
+                      <p class="certification__issuer">IxDF · 2026</p>
+                      <p class="certification__title">Get Your Product Used: Adoption and Appropriation</p>
+                      <p class="certification__description">Amener les gens à adopter un produit et à se l'approprier : motivation, premiers usages, intégration au quotidien. Distinction : top 10 % de la cohorte.</p>
+                    </div>
+                  </li>
+                  <li class="certification media__item">
+                    <img class="certification__thumb" src="assets/certifications/Codecademy%20-%20HTML.png" alt="" width="128" height="72" loading="lazy" />
+                    <div class="certification__body">
+                      <p class="certification__issuer">Codecademy · 2025</p>
+                      <p class="certification__title">Learn HTML</p>
+                      <p class="certification__description">Cours complété à 100 % : structure et sémantique des pages web en HTML.</p>
+                    </div>
+                  </li>
+                  <li class="certification media__item">
+                    <img class="certification__thumb" src="assets/certifications/Codecademy%20-%20CSS.png" alt="" width="128" height="72" loading="lazy" />
+                    <div class="certification__body">
+                      <p class="certification__issuer">Codecademy · 2022</p>
+                      <p class="certification__title">Learn CSS</p>
+                      <p class="certification__description">Cours complété à 100 % : mise en forme et mise en page avec CSS.</p>
+                    </div>
+                  </li>
+                </ul>
+                <div class="media__controls">
+                  <div class="media__bar" aria-hidden="true">
+                    <div class="media__progress"></div>
                   </div>
-                </li>
-                <li class="certification reveal" style="--reveal-delay: 80ms">
-                  <img class="certification__thumb" src="assets/certifications/Universite%20Laval%20-%20Baccalaureat%20en%20design%20graphique.png" alt="Diplôme de baccalauréat en design graphique, Université Laval, 2013" width="200" height="112" loading="lazy" />
-                  <div class="certification__body">
-                    <p class="certification__issuer">Université Laval · 2013</p>
-                    <p class="certification__title">Baccalauréat en design graphique</p>
-                    <p class="certification__description">Formation de 1er cycle en communication visuelle : typographie, identité, mise en page et image.</p>
-                  </div>
-                </li>
-                <li class="certification reveal" style="--reveal-delay: 160ms">
-                  <img class="certification__thumb" src="assets/certifications/Maven%20-%20Become%20an%20AI%20product%20designer.png" alt="" width="200" height="112" loading="lazy" />
-                  <div class="certification__body">
-                    <p class="certification__issuer">Maven · Cours</p>
-                    <p class="certification__title">Become an AI Product Designer</p>
-                    <p class="certification__description">Concevoir des produits qui intègrent l'IA, de l'idée au prototype. Cours donné par Maheen Sohail.</p>
-                  </div>
-                </li>
-                <li class="certification reveal" style="--reveal-delay: 240ms">
-                  <img class="certification__thumb" src="assets/certifications/Memorisely%20-%20AI%20design%20system.png" alt="" width="200" height="112" loading="lazy" />
-                  <div class="certification__body">
-                    <p class="certification__issuer">Memorisely · Bootcamp</p>
-                    <p class="certification__title">AI Design System</p>
-                    <p class="certification__description">Bootcamp de 4 semaines sur les design systems à l'ère de l'IA.</p>
-                  </div>
-                </li>
-                <li class="certification reveal">
-                  <img class="certification__thumb" src="assets/certifications/Memorisely%20-%20AI%20coding.png" alt="" width="200" height="112" loading="lazy" />
-                  <div class="certification__body">
-                    <p class="certification__issuer">Memorisely · Bootcamp</p>
-                    <p class="certification__title">AI Coding</p>
-                    <p class="certification__description">Bootcamp de 4 semaines pour prototyper et coder avec l'IA.</p>
-                  </div>
-                </li>
-                <li class="certification reveal" style="--reveal-delay: 80ms">
-                  <img class="certification__thumb" src="assets/certifications/IxDF%20-%20Get%20your%20product%20used_adoption%20and%20appropriation.png" alt="" width="200" height="112" loading="lazy" />
-                  <div class="certification__body">
-                    <p class="certification__issuer">IxDF · 2026</p>
-                    <p class="certification__title">Get Your Product Used: Adoption and Appropriation</p>
-                    <p class="certification__description">Amener les gens à adopter un produit et à se l'approprier : motivation, premiers usages, intégration au quotidien. Distinction : top 10 % de la cohorte.</p>
-                  </div>
-                </li>
-                <li class="certification reveal" style="--reveal-delay: 160ms">
-                  <img class="certification__thumb" src="assets/certifications/Codecademy%20-%20HTML.png" alt="" width="200" height="112" loading="lazy" />
-                  <div class="certification__body">
-                    <p class="certification__issuer">Codecademy · 2025</p>
-                    <p class="certification__title">Learn HTML</p>
-                    <p class="certification__description">Cours complété à 100 % : structure et sémantique des pages web en HTML.</p>
-                  </div>
-                </li>
-                <li class="certification reveal" style="--reveal-delay: 240ms">
-                  <img class="certification__thumb" src="assets/certifications/Codecademy%20-%20CSS.png" alt="" width="200" height="112" loading="lazy" />
-                  <div class="certification__body">
-                    <p class="certification__issuer">Codecademy · 2022</p>
-                    <p class="certification__title">Learn CSS</p>
-                    <p class="certification__description">Cours complété à 100 % : mise en forme et mise en page avec CSS.</p>
-                  </div>
-                </li>
-              </ul>
+                  <button type="button" class="media__btn media__btn--prev" aria-label="Certifications précédentes" aria-controls="certifications-track">
+                    <img src="assets/arrow-left.svg" alt="" width="24" height="24" />
+                  </button>
+                  <button type="button" class="media__btn media__btn--next" aria-label="Certifications suivantes" aria-controls="certifications-track">
+                    <img src="assets/arrow-right.svg" alt="" width="24" height="24" />
+                  </button>
+                </div>
+              </div>
             </div>
 
             <div class="about__block">
@@ -362,8 +374,9 @@
                 <li class="tool reveal" style="--reveal-delay: 120ms"><img class="tool__image" src="assets/Framer.svg" alt="" width="24" height="24" /><span class="tool__title">Framer</span></li>
                 <li class="tool reveal" style="--reveal-delay: 160ms"><img class="tool__image" src="assets/Webflow.svg" alt="" width="24" height="24" /><span class="tool__title">Webflow</span></li>
                 <li class="tool reveal" style="--reveal-delay: 200ms"><img class="tool__image" src="assets/Dovetail.svg" alt="" width="24" height="24" /><span class="tool__title">Dovetail</span></li>
-                <li class="tool reveal" style="--reveal-delay: 240ms"><img class="tool__image" src="assets/Claude.svg" alt="" width="24" height="24" /><span class="tool__title">Claude</span></li>
-                <li class="tool reveal" style="--reveal-delay: 280ms"><img class="tool__image" src="assets/Cursor.svg" alt="" width="24" height="24" /><span class="tool__title">Cursor</span></li>
+                <li class="tool reveal" style="--reveal-delay: 240ms"><img class="tool__image" src="assets/Useberry.svg" alt="" width="24" height="24" /><span class="tool__title">Useberry</span></li>
+                <li class="tool reveal" style="--reveal-delay: 280ms"><img class="tool__image" src="assets/Claude.svg" alt="" width="24" height="24" /><span class="tool__title">Claude</span></li>
+                <li class="tool reveal" style="--reveal-delay: 320ms"><img class="tool__image" src="assets/Cursor.svg" alt="" width="24" height="24" /><span class="tool__title">Cursor</span></li>
               </ul>
             </div>
           </div>
@@ -386,6 +399,7 @@
 
   </div>
   <script src="nav.js"></script>
+  <script src="slider.js"></script>
   <script src="reveal.js"></script>
   <script src="orphans.js"></script>
   <script>
