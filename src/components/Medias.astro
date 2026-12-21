@@ -1,0 +1,30 @@
+---
+import { dimensions, estVideo } from '../lib/contenu';
+const { bloc } = Astro.props;
+const carrousel = bloc.presentation === 'carrousel';
+const elements = await Promise.all(
+  bloc.elements.filter((e: any) => e.fichier).map(async (e: any) => ({
+    ...e,
+    video: estVideo(e.fichier),
+    dim: estVideo(e.fichier) ? {} : await dimensions(e.fichier),
+  }))
+);
+---
+<div class:list={['media', bloc.orientation === 'portrait' ? 'media--portrait' : 'media--landscape', carrousel && 'media--overflow']}>
+  <div class={carrousel ? 'media__track' : 'media__grid'}>
+    {elements.map((e) => (
+      <div class="media__item">
+        {e.video
+          ? <video class="media__video" src={encodeURI(e.fichier)} autoplay muted loop playsinline aria-label={e.description}></video>
+          : <img class="media__image" src={encodeURI(e.fichier)} alt={e.description ?? ''} {...e.dim} loading="lazy" />}
+      </div>
+    ))}
+  </div>
+  {carrousel && (
+    <div class="media__controls">
+      <div class="media__bar" aria-hidden="true"><div class="media__progress"></div></div>
+      <button type="button" class="media__btn media__btn--prev" aria-label="Précédent"><img src="/assets/arrow-left.svg" alt="" width="24" height="24" /></button>
+      <button type="button" class="media__btn media__btn--next" aria-label="Suivant"><img src="/assets/arrow-right.svg" alt="" width="24" height="24" /></button>
+    </div>
+  )}
+</div>

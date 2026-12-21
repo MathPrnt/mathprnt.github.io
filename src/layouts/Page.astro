@@ -1,0 +1,101 @@
+---
+import Sections from '../components/Sections.astro';
+import { dimensions } from '../lib/contenu';
+const { data, details, liens, actif, description, heroVide = false } = Astro.props;
+const dim = data.image ? await dimensions(data.image) : {};
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{data.titre} — Mathieu Parent</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=logo-figma" />
+</head>
+<body>
+  <div class="layout">
+
+    <nav class="navigation navigation--projects" id="navigation">
+      <div class="navigation__top">
+        <a href="/" class="navigation__brand" aria-label="Mathieu Parent">
+          <img class="logo logo--desktop" src="/assets/logo.svg?v=figma" alt="" width="223" height="138" />
+          <img class="logo logo--mobile" src="/assets/logo-mobile.svg?v=figma" alt="" width="40" height="40" />
+        </a>
+
+        <button
+          class="navigation__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navigation-menu"
+          aria-label="Ouvrir le menu"
+        >
+          <img class="navigation__icon navigation__icon--menu" src="/assets/menu.svg" alt="" width="32" height="32" />
+          <img class="navigation__icon navigation__icon--close" src="/assets/close.svg" alt="" width="32" height="32" />
+        </button>
+      </div>
+
+      <div class="navigation__body" id="navigation-menu">
+        <ul class="navigation__links">
+          <li>
+            <a href="/" class="navigation__link navigation__link--back">
+              <img class="navigation__link-icon" src="/assets/arrow-left.svg" alt="" width="24" height="24" />
+              Retour à l'accueil
+            </a>
+          </li>
+          {liens.map((l) => (
+            <li><a href={l.href} class="navigation__link" aria-current={l.href === actif ? 'page' : undefined}>{l.titre}</a></li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+
+    <main class="body body--article">
+
+      <header class="article-header">
+        <div class="article-header__intro">
+          <h1 class="article-header__title">{data.titre}</h1>
+          <div class="article-header__meta">
+            {data.etiquettes?.length > 0 && <ul class="article-header__tags">{data.etiquettes.map((e) => <li>{e}</li>)}</ul>}
+            <ul class="article-header__details">{details.map((d) => <li>{d}</li>)}</ul>
+          </div>
+        </div>
+        {data.image
+          ? <div class="article-header__hero"><img class="article-header__hero-image" src={encodeURI(data.image)} alt={data.image_description ?? ''} {...dim} fetchpriority="high" /></div>
+          : heroVide && <div class="article-header__hero" aria-hidden="true"></div>}
+      </header>
+
+      <div class="article-body">
+        {data.introduction && <p class="content-lead">{data.introduction}</p>}
+        <Sections sections={data.sections} />
+      </div>
+
+      <footer class="footer">
+        <p class="footer__copyright">© <span data-year></span> Mathieu Parent Design</p>
+        <div class="footer__socials">
+          <a class="footer__social" href="#" aria-label="Instagram">
+            <img src="/assets/instagram.svg" alt="" width="32" height="32" />
+          </a>
+          <a class="footer__social" href="#" aria-label="LinkedIn">
+            <img src="/assets/linkedin.svg" alt="" width="32" height="32" />
+          </a>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+  <script is:inline src="/nav.js"></script>
+  <script is:inline src="/slider.js"></script>
+  <script is:inline src="/lightbox.js"></script>
+  <script is:inline src="/orphans.js"></script>
+  <script is:inline>
+    document.querySelectorAll('[data-year]').forEach((el) => {
+      el.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

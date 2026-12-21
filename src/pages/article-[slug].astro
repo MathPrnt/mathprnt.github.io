@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import { getArticles, formaterDate } from '../lib/contenu';
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  const liens = articles.slice(0, 5).map((a) => ({ href: `/article-${a.id}.html`, titre: a.data.titre }));
+  return articles.map((a) => ({ params: { slug: a.id }, props: { data: a.data, liens } }));
+}
+const { data, liens } = Astro.props;
+---
+<Page data={data} details={[formaterDate(data.date)]} liens={liens} actif={`/article-${Astro.params.slug}.html`} description={data.resume} />

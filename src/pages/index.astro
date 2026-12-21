@@ -1,3 +1,10 @@
+---
+import Projets from '../components/Projets.astro';
+import ListeArticles from '../components/ListeArticles.astro';
+import { getProjets, getArticles } from '../lib/contenu';
+const projets = await getProjets();
+const articles = await getArticles();
+---
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -34,6 +41,7 @@
       <div class="navigation__body" id="navigation-menu">
         <ul class="navigation__links">
           <li><a href="#projets" class="navigation__link">Projets</a></li>
+          {articles.length > 0 && <li><a href="#articles" class="navigation__link">Articles</a></li>}
           <li><a href="#services" class="navigation__link">Services</a></li>
           <li><a href="#about" class="navigation__link">À propos</a></li>
         </ul>
@@ -95,56 +103,9 @@
         </div>
       </section>
 
-      <section class="section" id="projets">
-        <h2 class="section__title reveal">Projets</h2>
-        <div class="section__content">
-          <div class="projects-showcase">
-            <article class="project-card project-card--featured">
-              <a href="project-CB.html" class="project-card__link">
-                <div class="project-card__media reveal" style="--reveal-delay: 0ms">
-                  <img
-                    class="project-card__image"
-                    src="assets/project%20-%20CB/thumbnail%20-%20CB.png"
-                    alt="Aperçu du projet gouvernance de design Croix Bleue"
-                    width="10612"
-                    height="5968"
-                    loading="lazy"
-                  />
-                </div>
-                <div class="project-card__text">
-                  <p class="project-card__meta reveal" style="--reveal-delay: 200ms">Projet vedette · Croix Bleue</p>
-                  <h3 class="project-card__title reveal" style="--reveal-delay: 400ms">Gouvernance de design</h3>
-                  <p class="project-card__description reveal" style="--reveal-delay: 600ms">
-                    Unification de l'expérience numérique de Croix Bleue Voyage sur trois plateformes, autour d'un design system central. L'objectif : réduire la duplication de composantes, la dette visuelle et les frictions entre design et développement.
-                  </p>
-                  <span class="project-card__more reveal" style="--reveal-delay: 800ms">
-                    Voir l’étude de cas
-                    <img src="assets/arrow-right.svg" alt="" width="24" height="24" />
-                  </span>
-                </div>
-              </a>
-            </article>
-            <ul class="projects-grid">
-              <li class="project-card">
-                <a href="project-oasis.html" class="project-card__link">
-                  <div class="project-card__media reveal" style="--reveal-delay: 160ms" aria-hidden="true"></div>
-                  <div class="project-card__text">
-                    <p class="project-card__meta reveal" style="--reveal-delay: 360ms">Application web · 2025</p>
-                    <h3 class="project-card__title reveal" style="--reveal-delay: 560ms">Oasis</h3>
-                    <p class="project-card__description reveal" style="--reveal-delay: 760ms">
-                      Refonte d'un éditeur interne de gestion d'assets de dialogue pour une compagnie de jeux vidéo. En recadrant le brief initial à partir d'entrevues utilisateurs, j'ai aligné l'équipe sur une roadmap en phases centrée sur l'utilisateur principal.
-                    </p>
-                    <span class="project-card__more reveal" style="--reveal-delay: 960ms">
-                      Voir l’étude de cas
-                      <img src="assets/arrow-right.svg" alt="" width="24" height="24" />
-                    </span>
-                  </div>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      <Projets projets={projets} />
+
+      {articles.length > 0 && <ListeArticles articles={articles} />}
 
       <section class="section" id="services">
         <h2 class="section__title reveal">Services de design numériques</h2>
@@ -402,11 +363,11 @@
     </main>
 
   </div>
-  <script src="nav.js"></script>
-  <script src="slider.js"></script>
-  <script src="reveal.js"></script>
-  <script src="orphans.js"></script>
-  <script>
+  <script is:inline src="nav.js"></script>
+  <script is:inline src="slider.js"></script>
+  <script is:inline src="reveal.js"></script>
+  <script is:inline src="orphans.js"></script>
+  <script is:inline>
     document.querySelectorAll('[data-year]').forEach((el) => {
       el.textContent = new Date().getFullYear();
     });

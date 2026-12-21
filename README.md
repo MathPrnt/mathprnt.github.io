@@ -1,0 +1,25 @@
+# Portfolio — Mathieu Parent
+
+Site statique Astro. Le contenu se modifie dans [Pages CMS](https://app.pagescms.org), chaque enregistrement republie le site.
+
+| Quoi | Où |
+|---|---|
+| Projets | `src/content/projets/` |
+| Articles | `src/content/articles/` |
+| Images et vidéos | `public/assets/` |
+| Styles, tokens et scripts | `public/` |
+| Accueil (services, à propos) | `src/pages/index.astro` |
+| Formulaires du CMS | `.pages.yml` |
+
+## Mise en service
+1. Dans GitHub : Settings → Pages → Source → **GitHub Actions**.
+2. Mettre ces fichiers sur la branche `main`.
+3. Se connecter à app.pagescms.org avec GitHub et y installer l'application pour ce dépôt seulement.
+
+## Travailler en local
+`npm install`, puis `npm run dev`. Node 22 requis.
+
+## Bon à savoir
+- Un contenu non publié n'apparaît pas sur le site, mais reste lisible dans le dépôt s'il est public.
+- L'adresse d'une page vient du nom de son fichier : `CB.md` donne `/project-CB.html`.
+- Si un champ obligatoire manque ou si une image est introuvable, la publication échoue et la version précédente du site reste en ligne.

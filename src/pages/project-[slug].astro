@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import { getProjets } from '../lib/contenu';
+export async function getStaticPaths() {
+  const projets = await getProjets();
+  const liens = projets.map((p) => ({ href: `/project-${p.id}.html`, titre: p.data.titre }));
+  return projets.map((p) => ({ params: { slug: p.id }, props: { data: p.data, liens } }));
+}
+const { data, liens } = Astro.props;
+const details = [data.client && `Client: ${data.client}`, data.role && `Rôle: ${data.role}`].filter(Boolean);
+---
+<Page data={data} details={details} liens={liens} actif={`/project-${Astro.params.slug}.html`} description={data.carte?.description} heroVide />

@@ -1531,3 +1531,11 @@ body.lightbox-open {
     padding: 24px;
   }
 }
+
+
+/* Liens dans le contenu géré par le CMS */
+.content-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

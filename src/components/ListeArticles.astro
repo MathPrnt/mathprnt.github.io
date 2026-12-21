@@ -1,0 +1,17 @@
+---
+import Carte from './Carte.astro';
+import { formaterDate } from '../lib/contenu';
+const { articles } = Astro.props;
+---
+<section class="section" id="articles">
+  <h2 class="section__title reveal">Articles</h2>
+  <div class="section__content">
+    <ul class="projects-grid">
+      {articles.map((a: any) => (
+        <li class="project-card">
+          <Carte href={`/article-${a.id}.html`} image={a.data.image} alt={a.data.image_description} surtitre={formaterDate(a.data.date)} titre={a.data.titre} description={a.data.resume} appel="Lire l’article" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

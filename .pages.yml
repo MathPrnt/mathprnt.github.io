@@ -1,0 +1,100 @@
+media:
+  - name: medias
+    label: Médias
+    input: public/assets
+    output: /assets
+    categories: [image, video]
+    rename: safe
+
+components:
+  sections:
+    type: block
+    label: Contenu de la page
+    list: true
+    blockKey: type
+    blocks:
+      - name: texte
+        label: Texte
+        fields:
+          - { name: titre, label: Titre de section, type: string }
+          - { name: contenu, label: Contenu, type: rich-text, required: true, options: { media: false }, description: "Titre 3 pour les sous-titres. Les images vont dans un bloc Médias." }
+      - name: medias
+        label: Images et vidéos
+        fields:
+          - name: presentation
+            label: Présentation
+            type: select
+            default: grille
+            options:
+              values:
+                - { value: grille, label: Grille }
+                - { value: carrousel, label: Carrousel }
+          - name: orientation
+            label: Orientation
+            type: select
+            default: paysage
+            options:
+              values:
+                - { value: paysage, label: Paysage }
+                - { value: portrait, label: Portrait }
+          - name: elements
+            label: Fichiers
+            type: object
+            list: true
+            fields:
+              - { name: fichier, label: Image ou vidéo, type: file, required: true, options: { media: medias } }
+              - { name: description, label: Description (accessibilité), type: string }
+      - name: citation
+        label: Citation
+        fields:
+          - { name: texte, label: Texte, type: text, required: true }
+
+content:
+  - name: projets
+    label: Projets
+    type: collection
+    path: src/content/projets
+    filename: '{primary}.md'
+    view:
+      primary: titre
+      fields: [titre, client, ordre, publie]
+      default: { sort: ordre, order: asc }
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: publie, label: Publié, type: boolean, default: false }
+      - { name: ordre, label: Ordre d'affichage, type: number }
+      - { name: vedette, label: Projet vedette, type: boolean, default: false }
+      - name: carte
+        label: Carte sur l'accueil
+        type: object
+        fields:
+          - { name: titre, label: Titre de la carte, type: string, description: Laisser vide pour reprendre le titre du projet. }
+          - { name: surtitre, label: Surtitre, type: string }
+          - { name: description, label: Description, type: text }
+      - { name: image, label: Image principale, type: image, options: { media: medias } }
+      - { name: image_description, label: Description de l'image, type: string }
+      - { name: etiquettes, label: Étiquettes, type: string, list: true }
+      - { name: client, label: Client et année, type: string }
+      - { name: role, label: Rôle, type: string }
+      - { name: introduction, label: Introduction, type: text }
+      - { name: sections, component: sections, list: true }
+
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: '{primary}.md'
+    view:
+      primary: titre
+      fields: [titre, date, publie]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: publie, label: Publié, type: boolean, default: false }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: resume, label: Résumé pour la carte, type: text }
+      - { name: image, label: Image principale, type: image, options: { media: medias } }
+      - { name: image_description, label: Description de l'image, type: string }
+      - { name: etiquettes, label: Étiquettes, type: string, list: true }
+      - { name: introduction, label: Introduction, type: text }
+      - { name: sections, component: sections, list: true }

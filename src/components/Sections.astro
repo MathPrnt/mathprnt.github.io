@@ -1,0 +1,35 @@
+---
+import Medias from './Medias.astro';
+import { decouper } from '../lib/contenu';
+const { sections } = Astro.props;
+// Un texte avec titre ouvre un groupe. Les médias placés entre deux textes restent
+// dans la colonne; ceux qui terminent un groupe prennent la pleine largeur.
+const groupes: any[] = [];
+for (const s of sections) {
+  if ((s.type === 'texte' && s.titre) || s.type === 'citation' || !groupes.length) groupes.push([]);
+  groupes.at(-1).push(s);
+}
+const rendu = groupes.map((g) => {
+  const fin = g.findLastIndex((s: any) => s.type === 'texte') + 1;
+  return { titre: g[0].titre, dedans: g.slice(0, fin), apres: g.slice(fin) };
+});
+---
+{rendu.map((g) => (
+  <Fragment>
+    {g.titre && <h2 class="content-heading">{g.titre}</h2>}
+    {g.dedans.length > 0 && (
+      <div class="content-container">
+        {g.dedans.map((s: any) =>
+          s.type === 'medias' ? <Medias bloc={s} /> : decouper(s.contenu).map((m) =>
+            m.sousTitre
+              ? <h3 class="content-subheading" set:html={m.sousTitre} />
+              : <div class="content-text" set:html={m.html} />
+          )
+        )}
+      </div>
+    )}
+    {g.apres.map((s: any) =>
+      s.type === 'medias' ? <Medias bloc={s} /> : <blockquote class="content-quote">{s.texte}</blockquote>
+    )}
+  </Fragment>
+))}
