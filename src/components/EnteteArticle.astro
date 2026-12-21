@@ -1,0 +1,26 @@
+---
+import { dimensions } from '../lib/format';
+interface Props {
+  titre: string;
+  etiquettes?: string[] | null;
+  details?: string[];
+  image?: string | null;
+  image_description?: string | null;
+  /** Affiche un bloc vide quand il n'y a pas d'image. */
+  heroVide?: boolean;
+}
+const { titre, etiquettes, details = [], image, image_description, heroVide = false } = Astro.props;
+const dim = image ? await dimensions(image) : {};
+---
+<header class="article-header">
+        <div class="article-header__intro">
+          <h1 class="article-header__title">{titre}</h1>
+          <div class="article-header__meta">
+            {etiquettes?.length > 0 && <ul class="article-header__tags">{etiquettes.map((e) => <li>{e}</li>)}</ul>}
+            <ul class="article-header__details">{details.map((d) => <li>{d}</li>)}</ul>
+          </div>
+        </div>
+        {image
+          ? <div class="article-header__hero"><img class="article-header__hero-image" src={encodeURI(image)} alt={image_description ?? ''} {...dim} fetchpriority="high" /></div>
+          : heroVide && <div class="article-header__hero" aria-hidden="true"></div>}
+      </header>

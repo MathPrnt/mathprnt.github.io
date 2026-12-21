@@ -1,0 +1,14 @@
+---
+import './fondations.css';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+const lister = (d: string) => readdirSync(join(process.cwd(), 'public', d)).filter((f) => f.endsWith('.svg') && !f.startsWith('logo')).map((f) => ({ nom: f, src: `/${d}/${f}` }));
+const groupes = [{ titre: 'Interface et outils', icones: lister('assets') }, { titre: 'Services', icones: lister('assets/services') }];
+---
+<div class="sb">
+  {groupes.map((g) => (
+    <section><h2>{g.titre}</h2><div class="sb-grille">
+      {g.icones.map((i) => <div><div class="sb-icone"><img src={i.src} alt="" /></div><code>{i.nom}</code></div>)}
+    </div></section>
+  ))}
+</div>

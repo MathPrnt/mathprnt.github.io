@@ -1,4 +1,7 @@
 ---
+import Navigation from '../components/Navigation.astro';
+import BandeauClients from '../components/BandeauClients.astro';
+import PiedDePage from '../components/PiedDePage.astro';
 import Projets from '../components/Projets.astro';
 import ListeArticles from '../components/ListeArticles.astro';
 import Services from '../components/Services.astro';
@@ -6,6 +9,12 @@ import APropos from '../components/APropos.astro';
 import { getAccueil, getArticles } from '../lib/contenu';
 const { projets, services, bio, certifications, outils } = await getAccueil();
 const articles = await getArticles();
+const liens = [
+  (projets.vedette || projets.autres.length > 0) && { href: '#projets', titre: 'Projets' },
+  articles.length > 0 && { href: '#articles', titre: 'Articles' },
+  services.services.length > 0 && { href: '#services', titre: 'Services' },
+  { href: '#about', titre: 'À propos' },
+].filter((l) => !!l);
 ---
 <!DOCTYPE html>
 <html lang="fr">
@@ -21,37 +30,7 @@ const articles = await getArticles();
 <body>
   <div class="layout">
 
-    <nav class="navigation" id="navigation">
-      <div class="navigation__top">
-        <a href="#header" class="navigation__brand" aria-label="Mathieu Parent">
-          <img class="logo logo--desktop" src="assets/logo.svg?v=figma" alt="" width="223" height="138" />
-          <img class="logo logo--mobile" src="assets/logo-mobile.svg?v=figma" alt="" width="40" height="40" />
-        </a>
-
-        <button
-          class="navigation__toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="navigation-menu"
-          aria-label="Ouvrir le menu"
-        >
-          <img class="navigation__icon navigation__icon--menu" src="assets/menu.svg" alt="" width="32" height="32" />
-          <img class="navigation__icon navigation__icon--close" src="assets/close.svg" alt="" width="32" height="32" />
-        </button>
-      </div>
-
-      <div class="navigation__body" id="navigation-menu">
-        <ul class="navigation__links">
-          {(projets.vedette || projets.autres.length > 0) && <li><a href="#projets" class="navigation__link">Projets</a></li>}
-          {articles.length > 0 && <li><a href="#articles" class="navigation__link">Articles</a></li>}
-          {services.services.length > 0 && <li><a href="#services" class="navigation__link">Services</a></li>}
-          <li><a href="#about" class="navigation__link">À propos</a></li>
-        </ul>
-
-        <a href="#contact" class="navigation__button">Travaillons ensemble</a>
-
-      </div>
-    </nav>
+    <Navigation liens={liens} bouton={{ href: '#contact', titre: 'Travaillons ensemble' }} />
 
     <main class="body">
 
@@ -61,48 +40,7 @@ const articles = await getArticles();
             Améliorez l'efficacité, l'adoption et la valeur de votre produit numérique
           </p>
         </div>
-        <div class="client-company reveal" style="--reveal-delay: 440ms">
-          <div class="client-company__track">
-            <!-- First copy -->
-            <div class="client-company__set">
-              <img class="client-logo client-logo--intact" src="assets/clients/intact.svg" alt="Intact" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--desjardins" src="assets/clients/desjardins.svg" alt="Desjardins" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--accenture" src="assets/clients/accenture.svg" alt="Accenture" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--locomotive" src="assets/clients/locomotive.svg" alt="Locomotive" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--lg2" src="assets/clients/lg2.svg" alt="lg2" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--turbulent" src="assets/clients/turbulent.svg" alt="Turbulent" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--mtm-design" src="assets/clients/mtm-design.svg" alt="MTM.design" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--metamusique" src="assets/clients/metamusique.svg" alt="Métamusique" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-            </div>
-            <!-- Duplicate for seamless loop -->
-            <div class="client-company__set" aria-hidden="true">
-              <img class="client-logo client-logo--intact" src="assets/clients/intact.svg" alt="" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--desjardins" src="assets/clients/desjardins.svg" alt="" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--accenture" src="assets/clients/accenture.svg" alt="" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--locomotive" src="assets/clients/locomotive.svg" alt="" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--lg2" src="assets/clients/lg2.svg" alt="" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--turbulent" src="assets/clients/turbulent.svg" alt="" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--mtm-design" src="assets/clients/mtm-design.svg" alt="" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-              <img class="client-logo client-logo--metamusique" src="assets/clients/metamusique.svg" alt="" />
-              <img class="client-company__dot" src="assets/clients/dot.svg" alt="" />
-            </div>
-          </div>
-        </div>
+        <BandeauClients />
       </section>
 
       {(projets.vedette || projets.autres.length > 0) && <Projets {...projets} />}
@@ -113,17 +51,7 @@ const articles = await getArticles();
 
       <APropos bio={bio} certifications={certifications} outils={outils} />
 
-      <footer class="footer">
-        <p class="footer__copyright">© <span data-year></span> Mathieu Parent Design</p>
-        <div class="footer__socials">
-          <a class="footer__social" href="#" aria-label="Instagram">
-            <img src="assets/instagram.svg" alt="" width="32" height="32" />
-          </a>
-          <a class="footer__social" href="#" aria-label="LinkedIn">
-            <img src="assets/linkedin.svg" alt="" width="32" height="32" />
-          </a>
-        </div>
-      </footer>
+      <PiedDePage />
 
     </main>
 

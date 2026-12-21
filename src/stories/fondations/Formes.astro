@@ -1,0 +1,14 @@
+---
+import './fondations.css';
+import { lireTokens } from './tokens';
+const rayons = lireTokens('tokens/semantic/radius.css');
+const traits = lireTokens('tokens/semantic/border.css');
+---
+<div class="sb">
+  <section><h2>Rayons</h2><div class="sb-grille">
+    {rayons.map((t) => <div><div class="sb-forme" style={`border-radius: var(${t.nom})`}></div><code>{t.nom}</code><small>{t.valeur}</small></div>)}
+  </div></section>
+  <section><h2>Traits</h2><div class="sb-grille">
+    {traits.map((t) => <div><div class="sb-forme" style={`background: none; border: var(${t.nom}) solid var(--color-border-strong)`}></div><code>{t.nom}</code><small>{t.valeur}</small></div>)}
+  </div></section>
+</div>

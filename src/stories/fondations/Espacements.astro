@@ -1,0 +1,16 @@
+---
+import './fondations.css';
+import { lireTokens } from './tokens';
+const tokens = lireTokens('tokens/semantic/space.css');
+const groupes = [
+  { titre: 'Spacing', tokens: tokens.filter((t) => t.nom.startsWith('--spacing')) },
+  { titre: 'Padding', tokens: tokens.filter((t) => t.nom.startsWith('--padding')) },
+];
+---
+<div class="sb">
+  {groupes.map((g) => (
+    <section><h2>{g.titre}</h2>
+      {g.tokens.map((t) => <div class="sb-ligne"><div><code>{t.nom}</code><small>{t.valeur}</small></div><div class="sb-barre" style={`width: var(${t.nom})`}></div></div>)}
+    </section>
+  ))}
+</div>

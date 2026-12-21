@@ -1,0 +1,18 @@
+---
+import './fondations.css';
+import { lireTokens } from './tokens';
+const groupes = [
+  { titre: 'Sémantiques', tokens: lireTokens('tokens/semantic/color.css') },
+  { titre: 'Primitives', tokens: lireTokens('tokens/primitives/color.css') },
+];
+---
+<div class="sb">
+  {groupes.map((g) => (
+    <section>
+      <h2>{g.titre}</h2>
+      <div class="sb-grille">
+        {g.tokens.map((t) => <div><div class="sb-couleur" style={`background: var(${t.nom})`}></div><code>{t.nom}</code><small>{t.valeur}</small></div>)}
+      </div>
+    </section>
+  ))}
+</div>

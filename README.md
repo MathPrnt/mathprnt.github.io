@@ -20,6 +20,9 @@ Site statique Astro. Le contenu se modifie dans [Pages CMS](https://app.pagescms
 ## Travailler en local
 `npm install`, puis `npm run dev`. Node 22.23.4 ou plus récent requis.
 
+## Storybook
+`npm run storybook`, puis http://localhost:6006. Les fiches sont à côté des composants (`src/components/*.stories.js`) et les tokens dans `src/stories/fondations/`. Storybook n'est pas publié avec le site.
+
 ## Bon à savoir
 - Un contenu non publié n'apparaît pas sur le site, mais reste lisible dans le dépôt s'il est public.
 - L'adresse d'une page vient du nom de son fichier : `CB.md` donne `/project-CB.html`.

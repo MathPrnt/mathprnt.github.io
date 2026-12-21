@@ -1,0 +1,26 @@
+---
+const clients = [
+  { id: 'intact', nom: 'Intact' },
+  { id: 'desjardins', nom: 'Desjardins' },
+  { id: 'accenture', nom: 'Accenture' },
+  { id: 'locomotive', nom: 'Locomotive' },
+  { id: 'lg2', nom: 'lg2' },
+  { id: 'turbulent', nom: 'Turbulent' },
+  { id: 'mtm-design', nom: 'MTM.design' },
+  { id: 'metamusique', nom: 'Métamusique' },
+];
+---
+<div class="client-company reveal" style="--reveal-delay: 440ms">
+  <div class="client-company__track">
+    {[false, true].map((copie) => (
+      <div class="client-company__set" aria-hidden={copie ? 'true' : undefined}>
+        {clients.map((c) => (
+          <Fragment>
+            <img class={`client-logo client-logo--${c.id}`} src={`/assets/clients/${c.id}.svg`} alt={copie ? '' : c.nom} />
+            <img class="client-company__dot" src="/assets/clients/dot.svg" alt="" />
+          </Fragment>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

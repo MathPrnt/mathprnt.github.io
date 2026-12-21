@@ -1,5 +1,5 @@
 ---
-import { dimensions } from '../lib/contenu';
+import { dimensions } from '../lib/format';
 const { href, image, alt, surtitre, titre, description, appel, delai = 160 } = Astro.props;
 const dim = image ? await dimensions(image) : {};
 const d = (n: number) => `--reveal-delay: ${delai + n}ms`;

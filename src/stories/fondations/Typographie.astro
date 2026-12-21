@@ -1,0 +1,13 @@
+---
+import './fondations.css';
+import { lireTokens } from './tokens';
+const tous = lireTokens('type.css');
+const styles = tous.filter((t) => t.valeur.includes('font-size'));
+const a = (nom: string) => tous.some((t) => t.nom === nom);
+const css = (nom: string) =>
+  [`font: var(${nom})`, a(`${nom}-tracking`) && `letter-spacing: var(${nom}-tracking)`, a(`${nom}-transform`) && `text-transform: var(${nom}-transform)`, nom.includes('body') && 'font-variation-settings: var(--font-serif-variation)']
+    .filter(Boolean).join('; ');
+---
+<div class="sb"><div>
+  {styles.map((t) => <div class="sb-ligne"><code>{t.nom}</code><p style={css(t.nom)}>Design de produit numérique</p></div>)}
+</div></div>

@@ -1,0 +1,6 @@
+---
+// Reproduit la colonne des pages de projet et d'article.
+import Sections from '../components/Sections.astro';
+const { sections } = Astro.props;
+---
+<main class="body body--article"><div class="article-body"><Sections sections={sections} /></div></main>
