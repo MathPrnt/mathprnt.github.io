@@ -13,7 +13,7 @@
   lightbox.hidden = true;
   lightbox.innerHTML = `
     <button class="lightbox__close" type="button" aria-label="Fermer">
-      <img src="assets/close.svg" alt="" width="32" height="32" />
+      <img src="/assets/close.svg" alt="" width="32" height="32" />
     </button>
     <div class="lightbox__backdrop" aria-hidden="true"></div>
     <div class="lightbox__stage"></div>
