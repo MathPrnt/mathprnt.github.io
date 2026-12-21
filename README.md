@@ -17,7 +17,7 @@ Site statique Astro. Le contenu se modifie dans [Pages CMS](https://app.pagescms
 3. Se connecter à app.pagescms.org avec GitHub et y installer l'application pour ce dépôt seulement.
 
 ## Travailler en local
-`npm install`, puis `npm run dev`. Node 22 requis.
+`npm install`, puis `npm run dev`. Node 22.23.4 ou plus récent requis.
 
 ## Bon à savoir
 - Un contenu non publié n'apparaît pas sur le site, mais reste lisible dans le dépôt s'il est public.
