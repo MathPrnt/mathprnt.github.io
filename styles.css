@@ -387,12 +387,13 @@ body.lightbox-open {
    et le padding à padding/lg. */
 
 .section {
+  --section-gutter: var(--padding-2xl);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--spacing-stack-3xl);
   width: 100%;
-  padding: 0 var(--padding-2xl) var(--padding-2xl);
+  padding: 0 var(--section-gutter) var(--section-gutter);
   flex-shrink: 0;
 }
 
@@ -415,8 +416,8 @@ body.lightbox-open {
 
 @media (max-width: 1079px) {
   .section {
+    --section-gutter: var(--padding-lg);
     gap: var(--spacing-section-title);
-    padding: 0 var(--padding-lg) var(--padding-lg);
   }
 }
 
@@ -773,9 +774,20 @@ body.lightbox-open {
 }
 
 .media--overflow .media__track.certifications {
+  /* Élargit la piste dans les marges, puis sous la navigation latérale. */
+  --track-start-gutter: calc(2 * var(--section-gutter));
+  align-self: stretch;
+  width: auto;
   gap: var(--spacing-stack-lg);
+  margin-inline: calc(-1 * var(--track-start-gutter)) calc(-1 * var(--section-gutter));
+  padding-inline: var(--track-start-gutter) var(--section-gutter);
+  scroll-padding-inline: var(--track-start-gutter) var(--section-gutter);
   list-style: none;
   touch-action: auto;
+}
+
+.certifications:focus-visible {
+  outline-offset: -2px;
 }
 
 .certifications .certification {
@@ -867,6 +879,10 @@ body.lightbox-open {
 @media (max-width: 1079px) {
   .about__intro {
     flex-direction: column;
+  }
+
+  .media--overflow .media__track.certifications {
+    --track-start-gutter: var(--section-gutter);
   }
 }
 
