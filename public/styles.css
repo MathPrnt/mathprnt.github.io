@@ -1539,3 +1539,7 @@ body.lightbox-open {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+.about__body p + p {
+  margin-top: 16px;
+}

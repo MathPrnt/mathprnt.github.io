@@ -1,8 +1,6 @@
 ---
 titre: Gouvernance de design
 publie: true
-ordre: 1
-vedette: true
 carte:
   titre: Gouvernance de design
   surtitre: Projet vedette · Croix Bleue

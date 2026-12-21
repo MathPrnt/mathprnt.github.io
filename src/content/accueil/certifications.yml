@@ -1,0 +1,50 @@
+titre: Formations & certifications
+certifications:
+- titre: Maîtrise en design d'interaction
+  afficher: true
+  organisme: Université Laval · 2014
+  description: Formation de 2e cycle centrée sur la conception d'interactions, la recherche utilisateur et le prototypage.
+  image: /assets/certifications/Universite Laval - Maitrise en design d'interaction.png
+  image_description: Diplôme de maîtrise en design multimédia, Université Laval, 2014
+- titre: Baccalauréat en design graphique
+  afficher: true
+  organisme: Université Laval · 2013
+  description: 'Formation de 1er cycle en communication visuelle : typographie, identité, mise en page et image.'
+  image: /assets/certifications/Universite Laval - Baccalaureat en design graphique.png
+  image_description: Diplôme de baccalauréat en design graphique, Université Laval, 2013
+- titre: Become an AI Product Designer
+  afficher: true
+  organisme: Maven · Cours
+  description: Concevoir des produits qui intègrent l'IA, de l'idée au prototype. Cours donné par Maheen Sohail.
+  image: /assets/certifications/Maven - Become an AI product designer.png
+  image_description: ''
+- titre: AI Design System
+  afficher: true
+  organisme: Memorisely · Bootcamp
+  description: Bootcamp de 4 semaines sur les design systems à l'ère de l'IA.
+  image: /assets/certifications/Memorisely - AI design system.png
+  image_description: ''
+- titre: AI Coding
+  afficher: true
+  organisme: Memorisely · Bootcamp
+  description: Bootcamp de 4 semaines pour prototyper et coder avec l'IA.
+  image: /assets/certifications/Memorisely - AI coding.png
+  image_description: ''
+- titre: 'Get Your Product Used: Adoption and Appropriation'
+  afficher: true
+  organisme: IxDF · 2026
+  description: 'Amener les gens à adopter un produit et à se l''approprier : motivation, premiers usages, intégration au quotidien. Distinction : top 10 % de la cohorte.'
+  image: /assets/certifications/IxDF - Get your product used_adoption and appropriation.png
+  image_description: ''
+- titre: Learn HTML
+  afficher: true
+  organisme: Codecademy · 2025
+  description: 'Cours complété à 100 % : structure et sémantique des pages web en HTML.'
+  image: /assets/certifications/Codecademy - HTML.png
+  image_description: ''
+- titre: Learn CSS
+  afficher: true
+  organisme: Codecademy · 2022
+  description: 'Cours complété à 100 % : mise en forme et mise en page avec CSS.'
+  image: /assets/certifications/Codecademy - CSS.png
+  image_description: ''

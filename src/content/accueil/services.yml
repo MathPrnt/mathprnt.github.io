@@ -1,0 +1,56 @@
+titre: Services de design numériques
+accroche: Du cadrage à la livraison, j’interviens là où votre produit en a besoin.
+note: Sur un mandat complet ou sur une étape précise, seul ou intégré à votre équipe produit.
+services:
+- titre: Design system
+  afficher: true
+  icone: /assets/services/01-design-system.svg
+  description: 'Mise en place from scratch : architecture de tokens, bibliothèque de composants avec variantes et états, documentation d''usage et gouvernance. En refonte : audit de la dérive entre le code et Figma, migration d''un legacy vers des tokens structurés, harmonisation multiproduits.'
+  inclus:
+  - Mise en place
+  - Refonte
+- titre: Design de sites web responsive
+  afficher: true
+  icone: /assets/services/02-sites-web-responsive.svg
+  description: 'Conception d''interfaces web déclinées du desktop à la tablette et au mobile à partir d''un même système de grille : sites vitrines, e-commerce, institutionnels et corporatifs. Le travail porte sur les breakpoints et sur la hiérarchie propre à chaque format, au-delà du simple redimensionnement.'
+  inclus: []
+- titre: Design d'applications web
+  afficher: true
+  icone: /assets/services/03-applications-web.svg
+  description: Conception d'interfaces pour applications web complexes — tableaux de bord, outils SaaS, portails clients. Le mandat couvre les flux de données denses (tableaux, filtres, états multiples, permissions) et l'architecture d'information des produits à multiples rôles utilisateurs.
+  inclus: []
+- titre: Design d'applications mobiles
+  afficher: true
+  icone: /assets/services/04-applications-mobiles.svg
+  description: Conception d'interfaces natives iOS et Android, selon les guidelines de plateforme ou en approche multiplateforme. Inclut les flows propres au mobile — gestes, navigation par onglets, notifications, permissions natives — et l'adaptation repensée d'un produit web existant.
+  inclus: []
+- titre: Design de logiciel
+  afficher: true
+  icone: /assets/services/05-logiciel.svg
+  description: 'Conception d''interfaces pour logiciels desktop et applications métier internes : outils B2B, ERP, outils de production. Des systèmes à logique conditionnelle lourde — permissions, workflows multi-étapes, états d''erreur variés — destinés à des utilisateurs experts et récurrents.'
+  inclus: []
+- titre: Recherche & stratégie
+  afficher: true
+  icone: /assets/services/06-recherche-strategie.svg
+  description: Recherche utilisateur par entrevues, tests d'utilisabilité, sondages et tri de cartes, synthétisée en personas et en parcours utilisateurs. S'y ajoutent le cadrage de la vision produit, la priorisation des fonctionnalités et le benchmark concurrentiel.
+  inclus: []
+- titre: Conception
+  afficher: true
+  icone: /assets/services/07-conception.svg
+  description: 'Wireframing et prototypage, de la basse fidélité aux prototypes interactifs testables dans Figma. Couvre le design d''interface complet d''un nouveau produit, ses déclinaisons responsive et les flows critiques : inscription, checkout, activation.'
+  inclus: []
+- titre: Contenu & interaction
+  afficher: true
+  icone: /assets/services/08-contenu-interaction.svg
+  description: 'UX writing de microcopy: ton, messages d''erreur, appels à l''action, offerts seuls ou intégrés à un mandat de conception. S''y ajoutent le motion design, les micro-interactions et l''accessibilité.'
+  inclus: []
+- titre: 'Validation: test d''utilisabilité et design QA'
+  afficher: true
+  icone: /assets/services/09-test-qa.svg
+  description: Tests d'utilisabilité modérés ou non modérés, menés avant ou après la livraison. Inclut le design QA, soit la validation de l'implémentation en développement par rapport aux maquettes, sur le rendu comme sur le comportement.
+  inclus: []
+- titre: Audit UX
+  afficher: true
+  icone: /assets/services/10-audit-ux.svg
+  description: Audit heuristique, d'accessibilité WCAG AA ou de cohérence d'un écosystème multiplateforme. Les recommandations sont priorisées entre quick wins et chantiers de refonte, en format express de 2 à 3 jours ou approfondi avec parcours complet, tests et benchmark.
+  inclus: []

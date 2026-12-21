@@ -1,8 +1,10 @@
 ---
 import Projets from '../components/Projets.astro';
 import ListeArticles from '../components/ListeArticles.astro';
-import { getProjets, getArticles } from '../lib/contenu';
-const projets = await getProjets();
+import Services from '../components/Services.astro';
+import APropos from '../components/APropos.astro';
+import { getAccueil, getArticles } from '../lib/contenu';
+const { projets, services, bio, certifications, outils } = await getAccueil();
 const articles = await getArticles();
 ---
 <!DOCTYPE html>
@@ -40,9 +42,9 @@ const articles = await getArticles();
 
       <div class="navigation__body" id="navigation-menu">
         <ul class="navigation__links">
-          <li><a href="#projets" class="navigation__link">Projets</a></li>
+          {(projets.vedette || projets.autres.length > 0) && <li><a href="#projets" class="navigation__link">Projets</a></li>}
           {articles.length > 0 && <li><a href="#articles" class="navigation__link">Articles</a></li>}
-          <li><a href="#services" class="navigation__link">Services</a></li>
+          {services.services.length > 0 && <li><a href="#services" class="navigation__link">Services</a></li>}
           <li><a href="#about" class="navigation__link">À propos</a></li>
         </ul>
 
@@ -103,250 +105,13 @@ const articles = await getArticles();
         </div>
       </section>
 
-      <Projets projets={projets} />
+      {(projets.vedette || projets.autres.length > 0) && <Projets {...projets} />}
 
       {articles.length > 0 && <ListeArticles articles={articles} />}
 
-      <section class="section" id="services">
-        <h2 class="section__title reveal">Services de design numériques</h2>
-        <div class="section__content">
-          <div class="services">
-            <div class="services__intro">
-              <p class="services__lead reveal">Du cadrage à la livraison, j’interviens là où votre produit en a besoin.</p>
-              <p class="services__note reveal" style="--reveal-delay: 160ms">Sur un mandat complet ou sur une étape précise, seul ou intégré à votre équipe produit.</p>
-            </div>
-            <div class="services__accordion">
-              <details class="service" name="services" open>
-                <summary class="service__summary">
-                  <span class="service__number">01</span>
-                  <img class="service__icon" src="assets/services/01-design-system.svg" alt="" width="40" height="40" />
-                  <span class="service__title">Design system</span>
-                  <span class="service__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="service__content">
-                  <p class="service__description">Mise en place from scratch : architecture de tokens, bibliothèque de composants avec variantes et états, documentation d'usage et gouvernance. En refonte : audit de la dérive entre le code et Figma, migration d'un legacy vers des tokens structurés, harmonisation multiproduits.</p>
-                  <p class="service__included-label">Inclus</p>
-                  <ul class="service__included">
-                    <li>Mise en place</li>
-                    <li>Refonte</li>
-                  </ul>
-                </div>
-              </details>
-              <details class="service" name="services">
-                <summary class="service__summary">
-                  <span class="service__number">02</span>
-                  <img class="service__icon" src="assets/services/02-sites-web-responsive.svg" alt="" width="40" height="40" />
-                  <span class="service__title">Design de sites web responsive</span>
-                  <span class="service__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="service__content">
-                  <p class="service__description">Conception d'interfaces web déclinées du desktop à la tablette et au mobile à partir d'un même système de grille : sites vitrines, e-commerce, institutionnels et corporatifs. Le travail porte sur les breakpoints et sur la hiérarchie propre à chaque format, au-delà du simple redimensionnement.</p>
-                </div>
-              </details>
-              <details class="service" name="services">
-                <summary class="service__summary">
-                  <span class="service__number">03</span>
-                  <img class="service__icon" src="assets/services/03-applications-web.svg" alt="" width="40" height="40" />
-                  <span class="service__title">Design d'applications web</span>
-                  <span class="service__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="service__content">
-                  <p class="service__description">Conception d'interfaces pour applications web complexes — tableaux de bord, outils SaaS, portails clients. Le mandat couvre les flux de données denses (tableaux, filtres, états multiples, permissions) et l'architecture d'information des produits à multiples rôles utilisateurs.</p>
-                </div>
-              </details>
-              <details class="service" name="services">
-                <summary class="service__summary">
-                  <span class="service__number">04</span>
-                  <img class="service__icon" src="assets/services/04-applications-mobiles.svg" alt="" width="40" height="40" />
-                  <span class="service__title">Design d'applications mobiles</span>
-                  <span class="service__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="service__content">
-                  <p class="service__description">Conception d'interfaces natives iOS et Android, selon les guidelines de plateforme ou en approche multiplateforme. Inclut les flows propres au mobile — gestes, navigation par onglets, notifications, permissions natives — et l'adaptation repensée d'un produit web existant.</p>
-                </div>
-              </details>
-              <details class="service" name="services">
-                <summary class="service__summary">
-                  <span class="service__number">05</span>
-                  <img class="service__icon" src="assets/services/05-logiciel.svg" alt="" width="40" height="40" />
-                  <span class="service__title">Design de logiciel</span>
-                  <span class="service__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="service__content">
-                  <p class="service__description">Conception d'interfaces pour logiciels desktop et applications métier internes : outils B2B, ERP, outils de production. Des systèmes à logique conditionnelle lourde — permissions, workflows multi-étapes, états d'erreur variés — destinés à des utilisateurs experts et récurrents.</p>
-                </div>
-              </details>
-              <details class="service" name="services">
-                <summary class="service__summary">
-                  <span class="service__number">06</span>
-                  <img class="service__icon" src="assets/services/06-recherche-strategie.svg" alt="" width="40" height="40" />
-                  <span class="service__title">Recherche &amp; stratégie</span>
-                  <span class="service__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="service__content">
-                  <p class="service__description">Recherche utilisateur par entrevues, tests d'utilisabilité, sondages et tri de cartes, synthétisée en personas et en parcours utilisateurs. S'y ajoutent le cadrage de la vision produit, la priorisation des fonctionnalités et le benchmark concurrentiel.</p>
-                </div>
-              </details>
-              <details class="service" name="services">
-                <summary class="service__summary">
-                  <span class="service__number">07</span>
-                  <img class="service__icon" src="assets/services/07-conception.svg" alt="" width="40" height="40" />
-                  <span class="service__title">Conception</span>
-                  <span class="service__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="service__content">
-                  <p class="service__description">Wireframing et prototypage, de la basse fidélité aux prototypes interactifs testables dans Figma. Couvre le design d'interface complet d'un nouveau produit, ses déclinaisons responsive et les flows critiques : inscription, checkout, activation.</p>
-                </div>
-              </details>
-              <details class="service" name="services">
-                <summary class="service__summary">
-                  <span class="service__number">08</span>
-                  <img class="service__icon" src="assets/services/08-contenu-interaction.svg" alt="" width="40" height="40" />
-                  <span class="service__title">Contenu &amp; interaction</span>
-                  <span class="service__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="service__content">
-                  <p class="service__description">UX writing de microcopy: ton, messages d'erreur, appels à l'action, offerts seuls ou intégrés à un mandat de conception. S'y ajoutent le motion design, les micro-interactions et l'accessibilité.</p>
-                </div>
-              </details>
-              <details class="service" name="services">
-                <summary class="service__summary">
-                  <span class="service__number">09</span>
-                  <img class="service__icon" src="assets/services/09-test-qa.svg" alt="" width="40" height="40" />
-                  <span class="service__title">Validation: test d'utilisabilité et design QA</span>
-                  <span class="service__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="service__content">
-                  <p class="service__description">Tests d'utilisabilité modérés ou non modérés, menés avant ou après la livraison. Inclut le design QA, soit la validation de l'implémentation en développement par rapport aux maquettes, sur le rendu comme sur le comportement.</p>
-                </div>
-              </details>
-              <details class="service" name="services">
-                <summary class="service__summary">
-                  <span class="service__number">10</span>
-                  <img class="service__icon" src="assets/services/10-audit-ux.svg" alt="" width="40" height="40" />
-                  <span class="service__title">Audit UX</span>
-                  <span class="service__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="service__content">
-                  <p class="service__description">Audit heuristique, d'accessibilité WCAG AA ou de cohérence d'un écosystème multiplateforme. Les recommandations sont priorisées entre quick wins et chantiers de refonte, en format express de 2 à 3 jours ou approfondi avec parcours complet, tests et benchmark.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Services {...services} />
 
-      <section class="section" id="about">
-        <h2 class="section__title reveal">À propos</h2>
-        <div class="section__content">
-          <div class="about">
-            <div class="about__intro">
-              <h3 class="about__heading reveal">Je conçois des expériences numériques qui génèrent des résultats.</h3>
-              <p class="about__body reveal" style="--reveal-delay: 160ms">
-                Avec 8&nbsp;ans d’expérience en design de produit, j’accompagne des startups et entreprises à transformer leurs idées complexes en interfaces claires, intuitives et engageantes. Mon approche allie recherche utilisateur, stratégie UX et rigueur UI pour livrer des produits qui fonctionnent vraiment.
-              </p>
-            </div>
-
-            <div class="about__block">
-              <h3 class="about__label reveal" id="certifications-heading">Formations &amp; certifications</h3>
-              <div class="media media--overflow" role="group" aria-roledescription="carrousel" aria-labelledby="certifications-heading">
-                <ul class="certifications media__track" id="certifications-track" role="list" aria-labelledby="certifications-heading" tabindex="0">
-                  <li class="certification media__item">
-                    <img class="certification__thumb" src="assets/certifications/Universite%20Laval%20-%20Maitrise%20en%20design%20d'interaction.png" alt="Diplôme de maîtrise en design multimédia, Université Laval, 2014" width="128" height="72" loading="lazy" />
-                    <div class="certification__body">
-                      <p class="certification__issuer">Université Laval · 2014</p>
-                      <p class="certification__title">Maîtrise en design d'interaction</p>
-                      <p class="certification__description">Formation de 2e cycle centrée sur la conception d'interactions, la recherche utilisateur et le prototypage.</p>
-                    </div>
-                  </li>
-                  <li class="certification media__item">
-                    <img class="certification__thumb" src="assets/certifications/Universite%20Laval%20-%20Baccalaureat%20en%20design%20graphique.png" alt="Diplôme de baccalauréat en design graphique, Université Laval, 2013" width="128" height="72" loading="lazy" />
-                    <div class="certification__body">
-                      <p class="certification__issuer">Université Laval · 2013</p>
-                      <p class="certification__title">Baccalauréat en design graphique</p>
-                      <p class="certification__description">Formation de 1er cycle en communication visuelle : typographie, identité, mise en page et image.</p>
-                    </div>
-                  </li>
-                  <li class="certification media__item">
-                    <img class="certification__thumb" src="assets/certifications/Maven%20-%20Become%20an%20AI%20product%20designer.png" alt="" width="128" height="72" loading="lazy" />
-                    <div class="certification__body">
-                      <p class="certification__issuer">Maven · Cours</p>
-                      <p class="certification__title">Become an AI Product Designer</p>
-                      <p class="certification__description">Concevoir des produits qui intègrent l'IA, de l'idée au prototype. Cours donné par Maheen Sohail.</p>
-                    </div>
-                  </li>
-                  <li class="certification media__item">
-                    <img class="certification__thumb" src="assets/certifications/Memorisely%20-%20AI%20design%20system.png" alt="" width="128" height="72" loading="lazy" />
-                    <div class="certification__body">
-                      <p class="certification__issuer">Memorisely · Bootcamp</p>
-                      <p class="certification__title">AI Design System</p>
-                      <p class="certification__description">Bootcamp de 4 semaines sur les design systems à l'ère de l'IA.</p>
-                    </div>
-                  </li>
-                  <li class="certification media__item">
-                    <img class="certification__thumb" src="assets/certifications/Memorisely%20-%20AI%20coding.png" alt="" width="128" height="72" loading="lazy" />
-                    <div class="certification__body">
-                      <p class="certification__issuer">Memorisely · Bootcamp</p>
-                      <p class="certification__title">AI Coding</p>
-                      <p class="certification__description">Bootcamp de 4 semaines pour prototyper et coder avec l'IA.</p>
-                    </div>
-                  </li>
-                  <li class="certification media__item">
-                    <img class="certification__thumb" src="assets/certifications/IxDF%20-%20Get%20your%20product%20used_adoption%20and%20appropriation.png" alt="" width="128" height="72" loading="lazy" />
-                    <div class="certification__body">
-                      <p class="certification__issuer">IxDF · 2026</p>
-                      <p class="certification__title">Get Your Product Used: Adoption and Appropriation</p>
-                      <p class="certification__description">Amener les gens à adopter un produit et à se l'approprier : motivation, premiers usages, intégration au quotidien. Distinction : top 10 % de la cohorte.</p>
-                    </div>
-                  </li>
-                  <li class="certification media__item">
-                    <img class="certification__thumb" src="assets/certifications/Codecademy%20-%20HTML.png" alt="" width="128" height="72" loading="lazy" />
-                    <div class="certification__body">
-                      <p class="certification__issuer">Codecademy · 2025</p>
-                      <p class="certification__title">Learn HTML</p>
-                      <p class="certification__description">Cours complété à 100 % : structure et sémantique des pages web en HTML.</p>
-                    </div>
-                  </li>
-                  <li class="certification media__item">
-                    <img class="certification__thumb" src="assets/certifications/Codecademy%20-%20CSS.png" alt="" width="128" height="72" loading="lazy" />
-                    <div class="certification__body">
-                      <p class="certification__issuer">Codecademy · 2022</p>
-                      <p class="certification__title">Learn CSS</p>
-                      <p class="certification__description">Cours complété à 100 % : mise en forme et mise en page avec CSS.</p>
-                    </div>
-                  </li>
-                </ul>
-                <div class="media__controls">
-                  <div class="media__bar" aria-hidden="true">
-                    <div class="media__progress"></div>
-                  </div>
-                  <button type="button" class="media__btn media__btn--prev" aria-label="Certifications précédentes" aria-controls="certifications-track">
-                    <img src="assets/arrow-left.svg" alt="" width="24" height="24" />
-                  </button>
-                  <button type="button" class="media__btn media__btn--next" aria-label="Certifications suivantes" aria-controls="certifications-track">
-                    <img src="assets/arrow-right.svg" alt="" width="24" height="24" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="about__block">
-              <h3 class="about__label reveal">Suite d’outils utilisés</h3>
-              <ul class="tools">
-                <li class="tool reveal"><img class="tool__image" src="assets/Figma.svg" alt="" width="24" height="24" /><span class="tool__title">Figma</span></li>
-                <li class="tool reveal" style="--reveal-delay: 40ms"><img class="tool__image" src="assets/Adobe-Suite.svg" alt="" width="24" height="24" /><span class="tool__title">Adobe Suite</span></li>
-                <li class="tool reveal" style="--reveal-delay: 80ms"><img class="tool__image" src="assets/Affinity.svg" alt="" width="24" height="24" /><span class="tool__title">Affinity</span></li>
-                <li class="tool reveal" style="--reveal-delay: 120ms"><img class="tool__image" src="assets/Framer.svg" alt="" width="24" height="24" /><span class="tool__title">Framer</span></li>
-                <li class="tool reveal" style="--reveal-delay: 160ms"><img class="tool__image" src="assets/Webflow.svg" alt="" width="24" height="24" /><span class="tool__title">Webflow</span></li>
-                <li class="tool reveal" style="--reveal-delay: 200ms"><img class="tool__image" src="assets/Dovetail.svg" alt="" width="24" height="24" /><span class="tool__title">Dovetail</span></li>
-                <li class="tool reveal" style="--reveal-delay: 240ms"><img class="tool__image" src="assets/Useberry.svg" alt="" width="24" height="24" /><span class="tool__title">Useberry</span></li>
-                <li class="tool reveal" style="--reveal-delay: 280ms"><img class="tool__image" src="assets/Claude.svg" alt="" width="24" height="24" /><span class="tool__title">Claude</span></li>
-                <li class="tool reveal" style="--reveal-delay: 320ms"><img class="tool__image" src="assets/Cursor.svg" alt="" width="24" height="24" /><span class="tool__title">Cursor</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <APropos bio={bio} certifications={certifications} outils={outils} />
 
       <footer class="footer">
         <p class="footer__copyright">© <span data-year></span> Mathieu Parent Design</p>

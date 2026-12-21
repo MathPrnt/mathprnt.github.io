@@ -1,0 +1,33 @@
+---
+const { titre, accroche, note, services } = Astro.props;
+---
+{services.length > 0 && (
+  <section class="section" id="services">
+    <h2 class="section__title reveal">{titre}</h2>
+    <div class="section__content">
+      <div class="services">
+        <div class="services__intro">
+          {accroche && <p class="services__lead reveal">{accroche}</p>}
+          {note && <p class="services__note reveal" style="--reveal-delay: 160ms">{note}</p>}
+        </div>
+        <div class="services__accordion">
+          {services.map((s: any, i: number) => (
+            <details class="service" name="services" open={i === 0}>
+              <summary class="service__summary">
+                <span class="service__number">{String(i + 1).padStart(2, '0')}</span>
+                {s.icone && <img class="service__icon" src={encodeURI(s.icone)} alt="" width="40" height="40" />}
+                <span class="service__title">{s.titre}</span>
+                <span class="service__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="service__content">
+                {s.description && <p class="service__description">{s.description}</p>}
+                {s.inclus.length > 0 && <p class="service__included-label">Inclus</p>}
+                {s.inclus.length > 0 && <ul class="service__included">{s.inclus.map((x: string) => <li>{x}</li>)}</ul>}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+)}

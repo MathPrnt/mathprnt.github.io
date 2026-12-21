@@ -50,6 +50,91 @@ components:
           - { name: texte, label: Texte, type: text, required: true }
 
 content:
+  - name: accueil
+    label: Accueil
+    type: group
+    items:
+      - name: accueil_projets
+        label: Projets affichés
+        type: file
+        path: src/content/accueil/projets.yml
+        operations: false
+        fields:
+          - { name: titre, label: Titre de la section, type: string, required: true }
+          - name: vedette
+            label: Projet vedette
+            description: Affiché en grand. Seuls les projets publiés apparaissent sur le site.
+            type: reference
+            options: { collection: projets, label: '{titre}', search: titre }
+          - name: autres
+            label: Autres projets
+            description: Affichés en grille, dans cet ordre.
+            type: reference
+            options: { collection: projets, label: '{titre}', search: titre }
+            list: true
+      - name: accueil_services
+        label: Services
+        type: file
+        path: src/content/accueil/services.yml
+        operations: false
+        fields:
+          - { name: titre, label: Titre de la section, type: string, required: true }
+          - { name: accroche, label: Accroche, type: text }
+          - { name: note, label: Note, type: text }
+          - name: services
+            label: Services
+            description: La numérotation suit l'ordre de la liste.
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{titre}' } }
+            fields:
+              - { name: titre, label: Titre, type: string, required: true }
+              - { name: afficher, label: Afficher sur le site, type: boolean, default: true }
+              - { name: icone, label: Icône, type: image, options: { media: medias, path: public/assets/services } }
+              - { name: description, label: Description, type: text }
+              - { name: inclus, label: Inclus, type: string, list: true }
+      - name: accueil_bio
+        label: Bio
+        type: file
+        path: src/content/accueil/bio.yml
+        operations: false
+        fields:
+          - { name: titre, label: Titre de la section, type: string, required: true }
+          - { name: accroche, label: Accroche, type: text }
+          - { name: texte, label: Bio, type: text, description: Laisse une ligne vide entre deux paragraphes. }
+      - name: accueil_certifications
+        label: Certifications
+        type: file
+        path: src/content/accueil/certifications.yml
+        operations: false
+        fields:
+          - { name: titre, label: Titre du bloc, type: string, required: true }
+          - name: certifications
+            label: Formations et certifications
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{titre}' } }
+            fields:
+              - { name: titre, label: Titre, type: string, required: true }
+              - { name: afficher, label: Afficher sur le site, type: boolean, default: true }
+              - { name: organisme, label: Organisme et année, type: string }
+              - { name: description, label: Description, type: text }
+              - { name: image, label: Image, type: image, options: { media: medias, path: public/assets/certifications } }
+              - { name: image_description, label: Description de l'image, type: string }
+      - name: accueil_outils
+        label: Outils
+        type: file
+        path: src/content/accueil/outils.yml
+        operations: false
+        fields:
+          - { name: titre, label: Titre du bloc, type: string, required: true }
+          - name: outils
+            label: Outils
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{nom}' } }
+            fields:
+              - { name: nom, label: Nom, type: string, required: true }
+              - { name: afficher, label: Afficher sur le site, type: boolean, default: true }
+              - { name: icone, label: Icône, type: image, options: { media: medias, path: public/assets } }
+
   - name: projets
     label: Projets
     type: collection
@@ -57,13 +142,11 @@ content:
     filename: '{primary}.md'
     view:
       primary: titre
-      fields: [titre, client, ordre, publie]
-      default: { sort: ordre, order: asc }
+      fields: [titre, client, publie]
+      default: { sort: titre, order: asc }
     fields:
       - { name: titre, label: Titre, type: string, required: true }
       - { name: publie, label: Publié, type: boolean, default: false }
-      - { name: ordre, label: Ordre d'affichage, type: number }
-      - { name: vedette, label: Projet vedette, type: boolean, default: false }
       - name: carte
         label: Carte sur l'accueil
         type: object

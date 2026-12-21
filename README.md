@@ -4,11 +4,12 @@ Site statique Astro. Le contenu se modifie dans [Pages CMS](https://app.pagescms
 
 | Quoi | Où |
 |---|---|
+| Accueil (projets affichés, services, bio, certifications, outils) | `src/content/accueil/` |
 | Projets | `src/content/projets/` |
 | Articles | `src/content/articles/` |
 | Images et vidéos | `public/assets/` |
 | Styles, tokens et scripts | `public/` |
-| Accueil (services, à propos) | `src/pages/index.astro` |
+| Gabarit de l'accueil | `src/pages/index.astro` |
 | Formulaires du CMS | `.pages.yml` |
 
 ## Mise en service

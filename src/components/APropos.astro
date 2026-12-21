@@ -1,0 +1,55 @@
+---
+const { bio, certifications, outils } = Astro.props;
+const paragraphes = (bio.texte ?? '').split(/\n\s*\n/).map((p: string) => p.trim()).filter(Boolean);
+---
+<section class="section" id="about">
+  <h2 class="section__title reveal">{bio.titre}</h2>
+  <div class="section__content">
+    <div class="about">
+      <div class="about__intro">
+        {bio.accroche && <h3 class="about__heading reveal">{bio.accroche}</h3>}
+        {paragraphes.length > 0 && (
+          <div class="about__body reveal" style="--reveal-delay: 160ms">{paragraphes.map((p: string) => <p>{p}</p>)}</div>
+        )}
+      </div>
+
+      {certifications.certifications.length > 0 && (
+        <div class="about__block">
+          <h3 class="about__label reveal" id="certifications-heading">{certifications.titre}</h3>
+          <div class="media media--overflow" role="group" aria-roledescription="carrousel" aria-labelledby="certifications-heading">
+            <ul class="certifications media__track" id="certifications-track" role="list" aria-labelledby="certifications-heading" tabindex="0">
+              {certifications.certifications.map((c: any) => (
+                <li class="certification media__item">
+                  {c.image && <img class="certification__thumb" src={encodeURI(c.image)} alt={c.image_description ?? ''} width="128" height="72" loading="lazy" />}
+                  <div class="certification__body">
+                    {c.organisme && <p class="certification__issuer">{c.organisme}</p>}
+                    <p class="certification__title">{c.titre}</p>
+                    {c.description && <p class="certification__description">{c.description}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div class="media__controls">
+              <div class="media__bar" aria-hidden="true"><div class="media__progress"></div></div>
+              <button type="button" class="media__btn media__btn--prev" aria-label="Certifications précédentes" aria-controls="certifications-track"><img src="/assets/arrow-left.svg" alt="" width="24" height="24" /></button>
+              <button type="button" class="media__btn media__btn--next" aria-label="Certifications suivantes" aria-controls="certifications-track"><img src="/assets/arrow-right.svg" alt="" width="24" height="24" /></button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {outils.outils.length > 0 && (
+        <div class="about__block">
+          <h3 class="about__label reveal">{outils.titre}</h3>
+          <ul class="tools">
+            {outils.outils.map((o: any, i: number) => (
+              <li class="tool reveal" style={`--reveal-delay: ${i * 40}ms`}>
+                {o.icone && <img class="tool__image" src={encodeURI(o.icone)} alt="" width="24" height="24" />}<span class="tool__title">{o.nom}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

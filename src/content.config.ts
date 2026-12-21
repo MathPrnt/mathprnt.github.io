@@ -37,13 +37,36 @@ const charger = (dossier: string) =>
     generateId: ({ entry }) => entry.replace(/\.md$/, ''),
   });
 
+const fiche = (nom: string, schema: z.ZodObject<any>) =>
+  defineCollection({
+    loader: glob({ pattern: `${nom}.yml`, base: './src/content/accueil', generateId: () => 'fiche' }),
+    schema,
+  });
+const liste = <T extends z.ZodTypeAny>(element: T) =>
+  z.array(element).nullish().transform((l) => l ?? []);
+const afficher = z.boolean().nullish().transform((a) => a ?? true);
+
 export const collections = {
+  accueilProjets: fiche('projets', z.object({ titre: z.string(), vedette: facultatif, autres: liste(z.string()) })),
+  accueilServices: fiche('services', z.object({
+    titre: z.string(),
+    accroche: facultatif,
+    note: facultatif,
+    services: liste(z.object({ titre: z.string(), afficher, icone: facultatif, description: facultatif, inclus: liste(z.string()) })),
+  })),
+  accueilBio: fiche('bio', z.object({ titre: z.string(), accroche: facultatif, texte: facultatif })),
+  accueilCertifications: fiche('certifications', z.object({
+    titre: z.string(),
+    certifications: liste(z.object({ titre: z.string(), afficher, organisme: facultatif, description: facultatif, image: facultatif, image_description: facultatif })),
+  })),
+  accueilOutils: fiche('outils', z.object({
+    titre: z.string(),
+    outils: liste(z.object({ nom: z.string(), afficher, icone: facultatif })),
+  })),
   projets: defineCollection({
     loader: charger('projets'),
     schema: z.object({
       ...commun,
-      ordre: z.number().nullish(),
-      vedette: z.boolean().default(false),
       carte: z.object({ titre: facultatif, surtitre: facultatif, description: facultatif }).nullish(),
       client: facultatif,
       role: facultatif,

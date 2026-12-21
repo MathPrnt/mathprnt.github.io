@@ -1,8 +1,6 @@
 ---
 titre: Stratégie UX
 publie: true
-ordre: 2
-vedette: false
 carte:
   titre: Oasis
   surtitre: Application web · 2025

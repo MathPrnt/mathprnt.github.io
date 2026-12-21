@@ -1,0 +1,29 @@
+titre: Suite d’outils utilisés
+outils:
+- nom: Figma
+  afficher: true
+  icone: /assets/Figma.svg
+- nom: Adobe Suite
+  afficher: true
+  icone: /assets/Adobe-Suite.svg
+- nom: Affinity
+  afficher: true
+  icone: /assets/Affinity.svg
+- nom: Framer
+  afficher: true
+  icone: /assets/Framer.svg
+- nom: Webflow
+  afficher: true
+  icone: /assets/Webflow.svg
+- nom: Dovetail
+  afficher: true
+  icone: /assets/Dovetail.svg
+- nom: Useberry
+  afficher: true
+  icone: /assets/Useberry.svg
+- nom: Claude
+  afficher: true
+  icone: /assets/Claude.svg
+- nom: Cursor
+  afficher: true
+  icone: /assets/Cursor.svg

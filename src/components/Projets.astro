@@ -1,18 +1,16 @@
 ---
 import Carte from './Carte.astro';
-const { projets } = Astro.props;
+const { titre, vedette, autres } = Astro.props;
 const props = (p: any) => ({
   href: `/project-${p.id}.html`, image: p.data.image, alt: p.data.image_description,
   surtitre: p.data.carte?.surtitre, appel: 'Voir l’étude de cas', titre: p.data.carte?.titre || p.data.titre, description: p.data.carte?.description,
 });
-const vedettes = projets.filter((p: any) => p.data.vedette);
-const autres = projets.filter((p: any) => !p.data.vedette);
 ---
 <section class="section" id="projets">
-  <h2 class="section__title reveal">Projets</h2>
+  <h2 class="section__title reveal">{titre}</h2>
   <div class="section__content">
     <div class="projects-showcase">
-      {vedettes.map((p: any) => <article class="project-card project-card--featured"><Carte {...props(p)} delai={0} /></article>)}
+      {vedette && <article class="project-card project-card--featured"><Carte {...props(vedette)} delai={0} /></article>}
       {autres.length > 0 && <ul class="projects-grid">{autres.map((p: any) => <li class="project-card"><Carte {...props(p)} /></li>)}</ul>}
     </div>
   </div>
