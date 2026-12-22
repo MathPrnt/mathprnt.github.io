@@ -1,0 +1,14 @@
+bouton: Travaillons ensemble
+titre: Parlons de votre projet
+introduction: Décrivez-moi votre besoin en quelques lignes. Je vous réponds par courriel.
+types:
+- Design system
+- Site web
+- Application web ou mobile
+- Audit UX
+- Recherche et stratégie
+- Autre
+note: Vos informations servent uniquement à répondre à votre message. Il est acheminé par Cloudflare, puis reçu dans ma boîte courriel.
+succes_titre: Message envoyé
+succes_texte: Merci! Je vous réponds dès que possible à l’adresse indiquée.
+courriel: ''

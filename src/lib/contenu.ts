@@ -21,12 +21,13 @@ const idProjet = (chemin: string) => chemin.split('/').pop()!.replace(/\.md$/, '
 
 /** Tout ce que la page d'accueil affiche, sans les éléments masqués ou non publiés. */
 export async function getAccueil() {
-  const [p, services, bio, certifications, outils, publies] = await Promise.all([
+  const [p, services, bio, certifications, outils, contact, publies] = await Promise.all([
     fiche('accueilProjets'),
     fiche('accueilServices'),
     fiche('accueilBio'),
     fiche('accueilCertifications'),
     fiche('accueilOutils'),
+    fiche('accueilContact'),
     getProjets(),
   ]);
   const trouver = (chemin?: string | null) => {
@@ -42,6 +43,7 @@ export async function getAccueil() {
     services: { ...services, services: visibles(services.services) },
     bio,
     certifications: { ...certifications, certifications: visibles(certifications.certifications) },
+    contact,
     outils: { ...outils, outils: visibles(outils.outils) },
   };
 }

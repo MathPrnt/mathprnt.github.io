@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "publier-storybook": "storybook build -o dist/storybook && node -e \"for (const f of require('fs').readdirSync('public')) require('fs').rmSync('dist/storybook/' + f, { recursive: true, force: true })\""
+    "publier-storybook": "storybook build -o dist/storybook && node -e \"for (const f of require('fs').readdirSync('public')) require('fs').rmSync('dist/storybook/' + f, { recursive: true, force: true })\"",
+    "test-formulaire": "node --test formulaire/test/index.test.mjs"
   },
   "dependencies": {
     "astro": "^7.5.3",

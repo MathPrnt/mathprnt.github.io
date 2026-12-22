@@ -1,0 +1,16 @@
+{
+  "name": "formulaire-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  // Crée l'adresse et son certificat automatiquement au déploiement.
+  "routes": [{ "pattern": "formulaire.mathieuparent.net", "custom_domain": true }],
+  "send_email": [{ "name": "EMAIL" }],
+  // 5 messages par minute pour une même adresse IP.
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  "vars": {
+    "EXPEDITEUR": "formulaire@mathieuparent.net",
+    "ORIGINES": "https://mathieuparent.net,https://www.mathieuparent.net,https://mathprnt.github.io,http://localhost:4321"
+  }
+  // DESTINATAIRE est un secret : il n'apparaît pas dans ce dépôt public.
+}

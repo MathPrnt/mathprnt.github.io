@@ -1,0 +1,81 @@
+---
+interface Props {
+  titre: string;
+  introduction?: string | null;
+  types?: string[];
+  note?: string | null;
+  succes_titre: string;
+  succes_texte?: string | null;
+  /** Affiché seulement si l'envoi échoue. */
+  courriel?: string | null;
+  /** Adresse du script d'envoi. */
+  envoi: string;
+  /** Pour Storybook : ouvre la fenêtre dès l'affichage. */
+  ouvert?: boolean;
+  /** Pour Storybook : montre un état précis. */
+  etat?: 'formulaire' | 'erreurs' | 'echec' | 'succes';
+}
+const { titre, introduction, types = [], note, succes_titre, succes_texte, courriel, envoi, ouvert = false, etat = 'formulaire' } = Astro.props;
+const erreurs = etat === 'erreurs';
+---
+<dialog class="contact" id="contact" aria-labelledby="contact-titre" data-ouvert={ouvert ? '' : undefined}>
+  <button class="contact__fermer" type="button" aria-label="Fermer" data-fermer>
+    <img src="/assets/close.svg" alt="" width="32" height="32" />
+  </button>
+
+  <form class="contact__formulaire" action={envoi} method="post" novalidate hidden={etat === 'succes'}>
+    <div class="contact__entete">
+      <h2 class="contact__titre" id="contact-titre">{titre}</h2>
+      {introduction && <p class="contact__texte">{introduction}</p>}
+    </div>
+
+    <div class="contact__rangee">
+      <div class="champ">
+        <label class="champ__libelle" for="contact-nom">Nom</label>
+        <input class="champ__saisie" id="contact-nom" name="nom" type="text" autocomplete="name" maxlength="100" required aria-describedby="contact-nom-erreur" aria-invalid={erreurs ? 'true' : undefined} />
+        <p class="champ__erreur" id="contact-nom-erreur" data-vide="Indiquez votre nom." hidden={!erreurs}>Indiquez votre nom.</p>
+      </div>
+      <div class="champ">
+        <label class="champ__libelle" for="contact-courriel">Courriel</label>
+        <input class="champ__saisie" id="contact-courriel" name="courriel" type="email" autocomplete="email" inputmode="email" maxlength="200" required aria-describedby="contact-courriel-erreur" aria-invalid={erreurs ? 'true' : undefined} />
+        <p class="champ__erreur" id="contact-courriel-erreur" data-vide="Indiquez votre courriel." data-invalide="Vérifiez l’adresse : elle devrait ressembler à nom@exemple.com." hidden={!erreurs}>Vérifiez l’adresse : elle devrait ressembler à nom@exemple.com.</p>
+      </div>
+    </div>
+
+    {types.length > 0 && (
+      <div class="champ">
+        <label class="champ__libelle" for="contact-type">Type de projet <span class="champ__option">(facultatif)</span></label>
+        <select class="champ__saisie champ__saisie--choix" id="contact-type" name="type">
+          <option value="">Choisir</option>
+          {types.map((t) => <option>{t}</option>)}
+        </select>
+      </div>
+    )}
+
+    <div class="champ">
+      <label class="champ__libelle" for="contact-message">Message</label>
+      <textarea class="champ__saisie champ__saisie--long" id="contact-message" name="message" rows="5" maxlength="5000" required aria-describedby="contact-message-erreur" aria-invalid={erreurs ? 'true' : undefined}></textarea>
+      <p class="champ__erreur" id="contact-message-erreur" data-vide="Écrivez votre message." hidden={!erreurs}>Écrivez votre message.</p>
+    </div>
+
+    {/* Piège à robots : invisible pour les visiteurs. */}
+    <div class="contact__piege" aria-hidden="true">
+      <label>Ne pas remplir <input name="confirmation_url" type="text" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <p class="contact__echec" role="alert" hidden={etat !== 'echec'}>
+      Le message n’a pas pu être envoyé. Votre texte est conservé : réessayez dans un instant{courriel ? <Fragment> ou écrivez à <a href={`mailto:${courriel}`}>{courriel}</a></Fragment> : null}.
+    </p>
+
+    <div class="contact__pied">
+      <button class="contact__envoyer" type="submit" data-attente="Envoi en cours…">Envoyer le message</button>
+      {note && <p class="contact__note">{note}</p>}
+    </div>
+  </form>
+
+  <div class="contact__succes" hidden={etat !== 'succes'}>
+    <h2 class="contact__titre" tabindex="-1">{succes_titre}</h2>
+    {succes_texte && <p class="contact__texte">{succes_texte}</p>}
+    <button class="contact__envoyer" type="button" data-fermer>Fermer</button>
+  </div>
+</dialog>

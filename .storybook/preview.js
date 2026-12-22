@@ -1,7 +1,7 @@
 import { addons } from 'storybook/preview-api';
 
 // Les scripts du site s'attachent au HTML présent : on les recharge après chaque rendu.
-const scripts = ['nav.js', 'slider.js', 'lightbox.js', 'orphans.js'];
+const scripts = ['nav.js', 'slider.js', 'lightbox.js', 'orphans.js', 'contact.js'];
 addons.getChannel().on('storyRendered', () => {
   document.querySelectorAll('#lightbox, script[data-site]').forEach((el) => el.remove());
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -11,6 +11,9 @@ addons.getChannel().on('storyRendered', () => {
     script.dataset.site = '';
     document.body.append(script);
   }
+  // Fiche du formulaire : vraie fenêtre modale, sauf dans une page Docs où elle bloquerait tout.
+  const docs = new URLSearchParams(location.search).get('viewMode') === 'docs';
+  document.querySelectorAll('dialog[data-ouvert]:not([open])').forEach((d) => (docs ? d.show() : d.showModal()));
 });
 
 export default {

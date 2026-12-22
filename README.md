@@ -9,6 +9,7 @@ Site statique Astro. Le contenu se modifie dans [Pages CMS](https://app.pagescms
 | Articles | `src/content/articles/` |
 | Images et vidéos | `public/assets/` |
 | Styles, tokens et scripts | `public/` |
+| Envoi du formulaire de contact | `formulaire/` |
 | Gabarit de l'accueil | `src/pages/index.astro` |
 | Formulaires du CMS | `.pages.yml` |
 

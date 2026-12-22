@@ -59,6 +59,16 @@ export const collections = {
     titre: z.string(),
     certifications: liste(z.object({ titre: z.string(), afficher, organisme: facultatif, description: facultatif, image: facultatif, image_description: facultatif })),
   })),
+  accueilContact: fiche('contact', z.object({
+    bouton: z.string(),
+    titre: z.string(),
+    introduction: facultatif,
+    types: liste(z.string()),
+    note: facultatif,
+    succes_titre: z.string(),
+    succes_texte: facultatif,
+    courriel: facultatif,
+  })),
   accueilOutils: fiche('outils', z.object({
     titre: z.string(),
     outils: liste(z.object({ nom: z.string(), afficher, icone: facultatif })),

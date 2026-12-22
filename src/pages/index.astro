@@ -6,8 +6,10 @@ import Projets from '../components/Projets.astro';
 import ListeArticles from '../components/ListeArticles.astro';
 import Services from '../components/Services.astro';
 import APropos from '../components/APropos.astro';
+import Contact from '../components/Contact.astro';
+import { ENVOI_CONTACT } from '../lib/site';
 import { getAccueil, getArticles } from '../lib/contenu';
-const { projets, services, bio, certifications, outils } = await getAccueil();
+const { projets, services, bio, certifications, outils, contact } = await getAccueil();
 const articles = await getArticles();
 const liens = [
   (projets.vedette || projets.autres.length > 0) && { href: '#projets', titre: 'Projets' },
@@ -30,7 +32,7 @@ const liens = [
 <body>
   <div class="layout">
 
-    <Navigation liens={liens} bouton={{ href: '#contact', titre: 'Travaillons ensemble' }} />
+    <Navigation liens={liens} bouton={{ href: '#contact', titre: contact.bouton }} />
 
     <main class="body">
 
@@ -56,10 +58,14 @@ const liens = [
     </main>
 
   </div>
+
+  <Contact {...contact} envoi={ENVOI_CONTACT} />
+
   <script is:inline src="nav.js"></script>
   <script is:inline src="slider.js"></script>
   <script is:inline src="reveal.js"></script>
   <script is:inline src="orphans.js"></script>
+  <script is:inline src="contact.js"></script>
   <script is:inline>
     document.querySelectorAll('[data-year]').forEach((el) => {
       el.textContent = new Date().getFullYear();
