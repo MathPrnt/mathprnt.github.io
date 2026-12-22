@@ -128,7 +128,7 @@ content:
           - { name: bouton, label: Texte du bouton du menu, type: string, required: true }
           - { name: titre, label: Titre de la fenêtre, type: string, required: true }
           - { name: introduction, label: Introduction, type: text }
-          - { name: types, label: Types de projet, type: string, list: true, description: Choix du menu déroulant. Si la liste est vide, le champ disparaît. }
+          - { name: types, label: Types de projet, type: string, list: true, description: 'Choix du menu déroulant. Si la liste est vide, le champ disparaît.' }
           - { name: note, label: Note de confidentialité, type: text }
           - { name: succes_titre, label: Titre après l'envoi, type: string, required: true }
           - { name: succes_texte, label: Texte après l'envoi, type: text }
